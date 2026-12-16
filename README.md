@@ -26,13 +26,22 @@ When adopting it for repeated work, check that a fresh ordinary session
 actually discovers and applies it.
 No AAC runtime, API key or permanent team is needed.
 
-For a one-off trial, give the agent this instruction alongside a normal task:
+### Quick-start prompt
 
-> Read the aac-collaborate skill at the reviewed AAC revision. Follow this
-> project's existing instructions and permissions. Use native sub-agents if
-> they are available, authorized and useful to the task. Preserve the
-> objective and required checks. Report the result, evidence and any
-> consequential collaboration choice.
+Copy this prompt into your coding agent and replace the task placeholder:
+
+```text
+Read and apply the AAC collaboration skill at https://github.com/grove/adaptive-agent-collaboration.
+
+Adapt your collaboration strategy as the work progresses. Recruit additional agents where useful and authorized, preserve independent perspectives, resolve disagreements through evidence, and reorganize or simplify the collaboration when appropriate.
+
+Your task: [describe the task here].
+```
+
+Use a reviewed revision when relying on AAC for repeated work. The agent
+should preserve the project's instructions, acceptance criteria and required
+checks, and report the result with supporting evidence and any consequential
+collaboration choices.
 
 The skill also supports direct execution. It cannot grant delegation
 permission, create separate sandboxes, change model settings or enforce budgets.
