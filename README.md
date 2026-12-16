@@ -7,6 +7,7 @@ for the result.
 
 | I want to… | Start here |
 | --- | --- |
+| Understand the collaboration patterns | [Illustrated user guide](USER_GUIDE.md) |
 | Try AAC on my own task | [Portable skill](skills/aac-collaborate/SKILL.md) · [Usage](#use-aac-in-a-coding-agent) |
 | See a team change course | [Worked investigation](examples/composed-investigation.md) |
 | Compare delegation strategies on a simple bug | [Manual pagination pilot](experiments/pagination/README.md) |
