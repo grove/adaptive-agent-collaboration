@@ -1,6 +1,7 @@
 ---
 name: aac-collaborate
 description: Decide when and how to collaborate with native sub-agents during software engineering, investigation, design, and review. Use when weighing whether to delegate, running independent investigations, settling disagreements between agents, or reorganizing multi-agent work mid-task.
+license: Apache-2.0
 ---
 
 # Adaptive Agent Collaboration

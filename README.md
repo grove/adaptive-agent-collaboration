@@ -13,13 +13,27 @@ small Python experiments to test whether adaptive teamwork actually helps.
 | I want to… | Start here |
 | --- | --- |
 | See the collaboration patterns visually | [Illustrated user guide](USER_GUIDE.md) |
-| Try AAC on a real task right now | [Quick-start prompt](#try-it-in-30-seconds) · [Portable skill](skills/aac-collaborate/SKILL.md) |
+| Try AAC on a real task right now | [Install & quick start](#try-it-in-30-seconds) · [Portable skill](skills/aac-collaborate/SKILL.md) |
 | See what adaptive teamwork looks like | [Practical scenarios](examples/native-subagents.md) · [Worked investigation](examples/composed-investigation.md) |
 | Test whether reorganizing sub-agents helps | [Retry experiment](experiments/retries/README.md) |
 | Compare delegation strategies by hand | [Pagination pilot](experiments/pagination/README.md) |
 | Read the long-term research idea | [Vision](VISION.md) |
 
 ## Try it in 30 seconds
+
+### Install the skill
+
+Install `aac-collaborate` into your coding agent with [`skills`](https://skills.sh/):
+
+```sh
+npx skills@latest add grove/adaptive-agent-collaboration
+```
+
+Add `-g` to install it globally instead of just the current project, or `--list`
+to preview what will be installed first. After installing, check in a fresh
+session that your coding agent actually discovers and applies it.
+
+### Or try it once with a prompt
 
 Copy this prompt into your coding agent and fill in your task:
 
@@ -33,10 +47,6 @@ and simplify once the path is clear.
 
 Your task: [describe your task here]
 ```
-
-For repeated use, add [skills/aac-collaborate/SKILL.md](skills/aac-collaborate/SKILL.md)
-(pinning a commit you've reviewed) through your coding agent's skill setup, and
-check in a fresh session that it actually gets picked up.
 
 AAC works with whatever sub-agent tools, permissions, and budgets your client
 already gives you. It cannot grant new permissions or create sandboxes, and if

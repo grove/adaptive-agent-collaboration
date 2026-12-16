@@ -100,5 +100,6 @@ To test whether composing patterns actually beats simpler setups:
 - Track total effort, wait times, rework, who spotted/proposed/executed any
   reorganization, and independently verified outcomes.
 
-See [examples/composed-investigation.md](../../../examples/composed-investigation.md)
-for a full worked walkthrough of an adaptive route in action.
+See the
+[worked investigation](https://github.com/grove/adaptive-agent-collaboration/blob/main/examples/composed-investigation.md)
+for a full walkthrough of an adaptive route in action.

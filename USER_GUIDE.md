@@ -335,9 +335,15 @@ See [composition.md](skills/aac-collaborate/references/composition.md) and the
 
 ## Try AAC on your own task
 
-1. Point your coding agent to a reviewed commit of
-   [skills/aac-collaborate/SKILL.md](skills/aac-collaborate/SKILL.md) using
-   your client's skill setup, or ask it to read the file directly.
+1. Install the [AAC skill](skills/aac-collaborate/SKILL.md) into your coding
+   agent:
+
+   ```sh
+   npx skills@latest add grove/adaptive-agent-collaboration
+   ```
+
+   *(Add `-g` for a global install, or ask your agent to read `SKILL.md`
+   directly for a one-off task.)*
 2. State the goal, requirements, and any budget or permission limits.
 3. Let the agent choose patterns as evidence arrives. If you adopt it for
    everyday work, verify in a fresh session that your client actually loads and
