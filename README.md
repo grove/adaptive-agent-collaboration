@@ -98,6 +98,10 @@ a step-by-step walkthrough of a team changing course mid-investigation.
 
 ## Test it yourself
 
+Use the [trial comparison guide](experiments/comparison.md) to record native
+runs, including failed and incomplete attempts, and summarize outcomes, effort
+and coordination costs with the included Python tool.
+
 The repo includes two small, self-contained Python tasks with automated checkers
 so you can measure whether adaptive collaboration beats solo work or fixed
 teams.
@@ -138,7 +142,7 @@ adapts freely. Keep their results separate if you run evaluations.
 
 AAC is experimental. The worked examples are illustrative walkthroughs rather
 than benchmark logs, and neither experiment has published measurements yet. The
-automated tests verify `run.py` and the two experiment checkers without calling
+automated tests verify `run.py` and the two experiment checkers, and cover trial summaries without calling
 live agents.
 
 ## Relationship to AASE
