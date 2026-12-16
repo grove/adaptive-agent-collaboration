@@ -45,6 +45,21 @@ investigation and contrasting cases to check before relying on the skill.
 | A consequential claim needs independent assessment | Independent review |
 | Uncertainty resolved or integration becomes the bottleneck | Reduce delegation and finish |
 
+## Compose collaboration patterns
+
+A pattern's findings can become the input to another pattern. For complex
+tasks, combine direct execution, independent exploration, synthesis, focused
+challenge, verification and bounded refinement. Revise assignments or the
+composition as new evidence warrants; return to simpler execution when it
+suffices. Use the skill's optional [primitives](skills/aac-collaborate/references/primitives.md),
+[patterns](skills/aac-collaborate/references/patterns.md) and
+[composition guide](skills/aac-collaborate/references/composition.md).
+
+The [composed investigation](examples/composed-investigation.md) illustrates
+a native sub-agent route that changes as a bug investigation exposes coupled
+work. These are portable instructions and examples, not a runtime or
+validated orchestration protocol.
+
 ## Run a controlled comparison
 
 The [pagination pilot](experiments/pagination/README.md) is a separate teaching
