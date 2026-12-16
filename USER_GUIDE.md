@@ -31,6 +31,12 @@ Start solo. Reach for a pattern only when the task genuinely calls for it:
 | Checking that a solution meets requirements | [8. Generator-verifier](#8-generator-verifier) |
 | Fixing specific issues from feedback | [9. Evaluator-optimizer](#9-evaluator-optimizer) |
 | Changing effort, models, or team shape mid-task | [10. Adaptive effort & team reshaping](#10-adaptive-effort-and-team-reshaping) |
+| Many possible starting points | [11. Scout and deepen](#11-scout-and-deepen) |
+| A strong claim with untested edge cases | [12. Red teaming for correctness](#12-red-teaming-for-correctness) |
+| Two components disagree about an interface | [13. Contract negotiation](#13-contract-negotiation) |
+| Findings keep getting lost or duplicated | [14. Blackboard collaboration](#14-blackboard-collaboration) |
+| Two implementations should behave alike | [15. Independent implementation and differential testing](#15-independent-implementation-and-differential-testing) |
+| Several explanations remain plausible over time | [16. Adaptive hypothesis portfolio](#16-adaptive-hypothesis-portfolio) |
 
 ## Meet the patterns
 
@@ -286,6 +292,112 @@ coupled fix, and keeps an independent check on the combined result.
 the task needs. Always sync up and pause overlapping edits before reassigning
 work, count in-flight work and review toward the same budget, and keep required
 checks intact.
+
+### 11. Scout and deepen
+
+**Look around briefly before deciding where to spend more time.**
+
+Checkout is slow. One scout checks page timing while another checks order processing. The page loads quickly, but saving an order takes four seconds. Follow the slow save first. Revisit the page if the timing changes.
+
+```mermaid
+flowchart TD
+    A[Slow checkout] --> B[Time page load]
+    A --> C[Time order processing]
+    B --> D[Compare delays]
+    C --> D
+    D -->|Slow save| E[Trace order save]
+    D -->|No useful signal| F[Improve measurements]
+```
+
+Keep inconclusive leads available. If no scout finds useful evidence, improve the reproduction or report the gap. Stop scouting when a direct check can settle the question.
+
+### 12. Red teaming for correctness
+
+**Try to prove one important claim wrong.**
+
+The shop promises free shipping on orders of \$50 or more. All the examples are above \$50. A reviewer tries exactly \$50 and finds a shipping charge. Keep that example as a regression test.
+
+```mermaid
+flowchart TD
+    A[Free shipping from 50] --> B[Try exactly 50]
+    B --> C{Shipping charged?}
+    C -->|Yes| D[Record counterexample]
+    C -->|No| E[Boundary case passes]
+```
+
+Limit the review to the agreed claim and cases. Report what was checked and what remains uncertain. Finding no counterexample leaves the broader claim open.
+
+### 13. Contract negotiation
+
+**Agree on what crosses the boundary.**
+
+The catalog sends prices in cents. The cart expects dollars. Both owners agree that the catalog will send 1250 cents for a \$12.50 item and the cart will display \$12.50. One integration test checks both ends.
+
+```mermaid
+flowchart TD
+    A[Catalog sends cents] --> C[Agree on units and examples]
+    B[Cart expects dollars] --> C
+    C --> D[Check both components]
+    D --> E[Verify displayed price]
+```
+
+An agreement cannot change project requirements. Escalate unresolved policy choices to the decision owner and pause only dependent work.
+
+### 14. Blackboard collaboration
+
+**Give everyone a common place to look up what has been checked.**
+
+One worker reproduces a missing order on Monday’s build. Another finds a fix on Tuesday’s build. The lead keeps both entries with their versions and asks for a repeat on the current build.
+
+```mermaid
+flowchart TD
+    A[Observation on old build] --> C[Shared record with versions]
+    B[Finding on new build] --> C
+    C --> D[Identify stale evidence]
+    D --> E[Repeat on current build]
+    E --> C
+```
+
+Collect independent initial judgments before sharing conclusions. Share only permitted context. Stop maintaining the board once handoffs no longer benefit from it.
+
+### 15. Independent implementation and differential testing
+
+**Give two versions the same inputs and look for differences.**
+
+A new discount calculator replaces an old one. On the same basket they return \$8.99 and \$9.00. Check the shop’s rounding rule before deciding which version needs a fix.
+
+```mermaid
+flowchart TD
+    A[Same basket] --> B[Old calculator]
+    A --> C[New calculator]
+    B --> D{Same total?}
+    C --> D
+    D -->|No| E[Check rounding rule]
+    D -->|Yes| F[Record matching case]
+```
+
+Agreement can hide a shared mistake. A mismatch alone cannot identify the correct result. Stop at the planned coverage limit and report unresolved differences or missing expectations.
+
+### 16. Adaptive hypothesis portfolio
+
+**Keep alternative explanations alive while the evidence changes.**
+
+Duplicate orders might come from a double click or an automatic retry. A single click still produces two orders after a timeout. Prioritize the retry path and compare it with a normal response. The double-click theory can still explain other cases.
+
+```mermaid
+flowchart TD
+    A[Double click] --> C[Try one click with a timeout]
+    B[Automatic retry] --> C
+    C --> D{Duplicate order?}
+    D -->|Yes| E[Check retry behavior]
+    D -->|No| F[Compare other conditions]
+    E --> G[Update hypotheses]
+    F --> G
+```
+
+Allow multiple causes. Avoid arbitrary confidence scores or fixed effort shares. Stop when evidence supports the decision or no affordable check can change it. Report residual uncertainty and reserve required verification time.
+
+**Choosing between two investigation patterns.** Use scout and deepen to find a promising starting point. If several explanations survive those first checks, carry their predictions into an adaptive hypothesis portfolio. When one test settles the question, move on to the fix and verification.
 
 ## Seeing patterns work together
 
