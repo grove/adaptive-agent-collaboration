@@ -1,130 +1,122 @@
 ---
 name: aac-collaborate
-description: Select and adapt collaboration with native sub-agents for software engineering, investigation, design, and review. Use when deciding whether to delegate, when independent work or explanations could help, or when coordinating, composing, or adapting collaboration patterns and resolving disagreement among agents.
+description: Decide when and how to collaborate with native sub-agents during software engineering, investigation, design, and review. Use when weighing whether to delegate, running independent investigations, settling disagreements between agents, or reorganizing multi-agent work mid-task.
+license: Apache-2.0
 ---
 
-# Adaptive agent collaboration
+# Adaptive Agent Collaboration
 
-Keep the authorized outcome, acceptance conditions, project instructions and
-required checks intact. Work as the primary agent accountable for completing the
-assignment. Apply this skill within the client's actual tools, permissions and
-resource limits. Reading the skill grants no additional authority.
+You are the primary agent and own the final outcome. Keep the project's
+instructions, acceptance criteria, and required checks intact. Work within your
+client's real tools, permissions, and budget; reading this skill never grants
+extra authority or creates sandboxes.
 
-## Allocate effort
+## 1. Start simple
 
-Start with the simplest adequate approach. Consider the unresolved question,
-consequence of a mistake, dependencies, ability to check the result, cost of
-another context and remaining budget. Use deterministic tools when they can
-resolve the question. Reserve capacity for required assurance and integration.
+Default to working solo. Don't spin up a fixed team or use a pattern just
+because the task is big. Before recruiting another agent, be able to name the
+specific decision it could change or the independent work it will finish sooner.
+If a local check can answer the question faster, run it first. Choose the
+simplest option that could change the decision, reconsider it as evidence
+arrives, and keep budget in reserve for integration and verification.
 
-Before adding a worker, name the decision their result could change or
-the independent work they could finish sooner. If a local check can answer
-the question more cheaply, run it first. Choose the simplest option that
-could change the decision. Reconsider it as evidence arrives.
-
-| Need | Smallest useful approach |
+| What you face | Smallest useful approach |
 | --- | --- |
-| Clear task with reliable checks | Work directly and verify. |
-| One narrow knowledge gap | Consult a specialist on that question, check the advice and resume direct work. |
-| Independent work with clear boundaries | Divide and conquer with distinct owners and an integration check. |
-| Uncertain cause or approach | Explore independently. Compare results for self-consistency and check shared assumptions. |
-| Existing proposals have complementary strengths | Use Mixture of Agents synthesis. Reuse reports, trace contributions and flag incompatible claims. Verify the combined proposal. |
-| Competing explanations predict different outcomes | Run the distinguishing test. Use focused debate if the predictions need clarification. |
-| Comparable options involve judgment calls | If a second opinion would help, use an AI evaluator (LLM-as-a-judge) with explicit criteria and evidence. Withhold preferences where practical. A ranking cannot grant approval. |
-| A candidate has a checkable requirement | Use generator–verifier with a tool or qualified reviewer. |
-| A consequential change warrants independent assessment | Give a qualified reviewer the requirements, candidate and evidence. Preserve all required reviews. |
-| Feedback identifies a correctable defect | Use evaluator–optimizer. Correct the defect and recheck the revision. If progress stalls, revisit the cause before retrying. |
+| Clear task with reliable checks | Work solo and verify. |
+| One narrow knowledge gap | Ask a specialist that single question, verify the advice, and resume solo. |
+| Independent pieces with clean boundaries | Divide and conquer with clear owners and an integration check. |
+| Genuine uncertainty about a cause or approach | Have workers explore independently, compare for self-consistency, and check shared assumptions. |
+| Existing proposals have complementary strengths | Use Mixture of Agents synthesis: reuse reports, trace contributions, flag conflicts, and verify the result. |
+| Competing theories predict different outcomes | Run the test that tells them apart; use focused debate first only if predictions need sharpening. |
+| Comparable options involve judgment calls | If a second opinion helps, use an AI evaluator (LLM-as-a-judge) with explicit criteria and evidence, hiding preferences when practical. Rankings never grant approval. |
+| A candidate has a checkable requirement | Use generator-verifier with a deterministic tool or qualified reviewer. |
+| High-stakes change needing fresh eyes | Give an independent reviewer the requirements, diff, and checks. Keep all required reviews intact. |
+| Feedback points to a fixable defect | Use evaluator-optimizer: fix the defect and re-check the revision. If progress stalls, revisit the root cause before retrying. |
 
-For an advanced pattern, read its section in [patterns](references/patterns.md)
-before applying it. For combinations and changes of plan, read
-[composition](references/composition.md).
-Use [primitives](references/primitives.md) for its operations and handoffs.
-A small, direct task does not require these references or a workflow record.
+Before using an advanced pattern, read its section in
+[patterns.md](references/patterns.md). Use
+[composition.md](references/composition.md) when combining patterns or changing
+the plan, and [primitives.md](references/primitives.md) for shared terms and
+compact handoffs.
 
-Do not create a fixed roster or require each pattern on every task.
-If delegation is unavailable or unauthorized, use direct work and feasible
-checks. If required independent assurance cannot be obtained, report the
-specific blocked acceptance or integration decision and continue unaffected
-authorized work. Do not describe self-review as independent.
+Skip those references on straightforward tasks. If your client can't delegate
+(or delegation isn't permitted), work solo and run whatever local checks you
+can. If a required independent review isn't available, report the blocked
+decision clearly and never pass self-review off as independent.
 
-## Reconsider the plan
+## 2. Adapt when the work surprises you
 
-Look for observable reasons to revisit a decision even when the current
-answer seems convincing. These cues invite a check, never automatic delegation.
+Watch for concrete signals that the current setup isn't working. These are cues
+to reconsider, not automatic triggers to spawn more agents:
 
-| Observation | Smallest useful response |
+| Signal | Smallest useful adjustment |
 | --- | --- |
-| Tests pass but never exercise a consequential requirement | Construct a counterexample or seek an independent assessment of that gap. |
-| Repeated attempts produce the same failure without new evidence | Identify a different prediction or ask a fresh investigator for one. |
-| Two workers discover the same shared constraint | Reconcile active work, then give the coupled change one owner. Keep a separate check if useful. |
-| Review is backing up or workers repeat each other's findings | Pause new assignments and integrate what is ready. |
+| Tests pass, but miss an important requirement | Build a counterexample or get fresh eyes on that gap. |
+| Same failure keeps repeating with no new info | Form a different prediction, or ask a fresh investigator to look. |
+| Two workers hit the same shared constraint | Pause overlapping edits and give the coupled change one owner (keep a separate test/review worker if helpful). |
+| Review is backing up or workers repeat each other | Stop spawning new tasks and integrate what's ready. |
 
-Adapt effort as well as assignments. If a specific unresolved question
-justifies a different model or reasoning effort, use only available,
-authorized controls. Compare the new evidence with what was missing.
-Return to simpler work once the decision is supported.
+Adapt effort as well as assignments. When a specific open question justifies a
+different model or reasoning effort, use only controls your client exposes and
+permits, compare the new evidence against what was missing, and drop back to
+simpler work once the decision is settled.
 
-For a material change, identify the problem, the smallest adjustment and
-what would show it helped. Check the result at the next handoff. Simplify
-or reverse the change if the original problem persists or costs increase
-without a compensating benefit. No separate log is needed for routine work.
+Before changing the team structure, name the friction, make the smallest fix,
+and check at the next handoff whether it helped. If it didn't, or if
+coordination cost went up without payoff, simplify or revert. No separate log
+is needed for routine work.
 
-## Delegate deliberately
+## 3. Delegate cleanly
 
-Give each worker a bounded question or deliverable, governing contract,
-relevant source revision and context, permitted actions, budget and requested
-evidence. Confirm what the client actually supports, including separate
-reasoning contexts, access to source and tools, model selection if available,
-and whether concurrent edits can be isolated. Never broaden permissions to
-enable a pattern. Do not assume a role label or a fresh context enforces
-isolation or independence.
+Give every sub-agent:
+- A focused question or deliverable
+- The relevant contract, files/revision, and raw evidence
+- What it may touch (prefer read-only or isolated scratch for investigations)
+- Budget limits and what proof to report back
 
-Prefer read-only investigation or authorized isolated scratch when several
-workers address the same question. For parallel implementation, assign
-nonoverlapping or otherwise safely coordinated work and reconcile semantic
-dependencies as well as file changes. Ensure one accountable owner for each
-coupled change. Keep the parent responsible for synthesis and integration.
-Account for in-flight work, review, corrections and coordination in the same
-available budget; do not treat unknown usage as zero.
+Know what your client actually provides (separate context windows, tool access,
+model choice, file isolation). A role prompt or fresh context does not enforce a
+sandbox. Never widen permissions just to make a pattern work.
 
-## Resolve disagreement
+For parallel implementation, keep ownership non-overlapping and reconcile
+semantic dependencies, not just file diffs. Every coupled change gets one clear
+owner, and you stay responsible for synthesis and integration. Count in-flight
+work, retries, reviews, and coordination against the same total budget (never
+treat unknown usage as zero).
 
-When exploring alternatives independently, give workers the same relevant
-contract and raw evidence without the preferred answer or each other's
-conclusions. Preserve initial findings. Ask for concrete observations,
-assumptions, plausible alternatives and evidence gaps rather than agreement.
+## 4. Settle disagreements with tests, not debate
 
-If a consequential disagreement remains, relay the competing claims and
-request a concrete counterexample, predicted difference or test capable of
-distinguishing them. Start with one focused exchange. Continue only if further
-investigation is worth its cost. Run the cheapest
-authorized, relevant observation that can change the decision. Check the
-predictions against the result and retain material dissent or uncertainty.
-Do not use majority voting, confidence scores or persuasive arguments as
-substitutes for checking observable behavior.
+When running independent investigations, give each worker the same contract and
+raw evidence, **without** your preferred theory or the other worker's findings.
+Preserve their initial reports. Ask for observations, assumptions, alternatives,
+and what they couldn't check, rather than consensus.
 
-## Reconcile and finish
+If two reports disagree in a way that changes what you'll build:
+1. Share the competing claims and ask each worker for a concrete counterexample
+   or a test that would tell them apart (start with one short round).
+2. Run the cheapest test that settles it.
+3. Check each prediction against what actually happened, and note anything still
+   unsettled.
 
-Integrate only evidence-backed conclusions or an explicitly provisional
-choice within authority. Confirm the current state and affected checks; an
-agent report is a claim to inspect. Keep any required independent review and
-approval practices. Do not weaken acceptance or treat an earlier result as
-current after a material change.
+Never treat majority votes, confidence scores, or persuasive arguments as proof.
 
-Reconsider collaboration when evidence changes, attempts stop producing useful
-observations or review/integration capacity is saturated. Invite workers to
-report coordination problems and propose changes when they find them. Use the
-composition guidance for material changes to assignments or dependencies;
-reconcile authority, budget and active work before carrying them out. Stop
-unnecessary delegation when the question is resolved, uncertainty is immaterial to the
-next action, or further discretionary work cannot justify its cost within
-budget. Do not terminate required assurance to save effort. If supported,
-wait for or cancel outstanding workers as appropriate and verify ownership
-before editing overlapping work. Continue directly when practical.
+## 5. Verify, simplify, and finish
 
-Report material collaboration choices, observations, unresolved findings,
-and known limitations alongside the normal outcome evidence. Preserve useful
-counterexamples or lessons in existing project records when they warrant reuse.
-Routine choices need no extra report. The skill does not establish productivity
-improvement; compare accepted results and total effort before retaining a
-recurring collaboration practice.
+Treat every sub-agent report as a claim to verify. Inspect the real state and
+re-run affected checks after any change. Never weaken acceptance criteria or
+treat stale test results as current.
+
+Invite workers to call out coordination friction and suggest better splits.
+Before changing assignments or ownership, make sure permissions, budget, and
+in-flight work are reconciled. Wait for or cancel overlapping workers before
+editing shared files.
+
+Wind down extra agents as soon as the question is answered or further
+delegation stops paying off, while keeping required checks and reviews intact.
+Finish solo when practical.
+
+In your final response, include material collaboration choices, what you
+actually observed, and any remaining gaps alongside your normal deliverable.
+Skip the extra commentary for routine work, and only turn a collaboration habit
+into a team convention if repeated runs show it saves effort or improves
+results.

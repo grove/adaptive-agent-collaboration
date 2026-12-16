@@ -1,74 +1,65 @@
 # Collaboration primitives
 
-Use this vocabulary to describe what a collaboration is doing. An operation
-may be a native agent call, a tool call, a decision by the parent, or a
-combination of these. The names below describe responsibilities; they are
-not an API, execution engine or source of authority. Nested work can be
-coordinated by the parent when workers cannot invoke other workers directly.
+This is a shared vocabulary for talking about what a multi-agent workflow is
+doing. Each primitive is just a conceptual move (a sub-agent call, a tool call,
+or a decision by the primary agent), not an API or runtime. When workers can't
+spawn sub-agents themselves, the primary agent coordinates nested steps.
 
-| Operation | Input and result |
+| Primitive | What it does |
 | --- | --- |
-| **Execute** | Perform a bounded action directly and return its result and evidence. |
-| **Delegate** | Assign a bounded question or deliverable to an authorized worker and retain ownership of the overall outcome. |
-| **Fork** | Derive multiple assignments with specified context and dependencies from a common question or plan. Run concurrently only when supported and safe. |
-| **Join** | Collect the required worker results, distinguishing complete, partial, failed, running and unavailable assignments. |
-| **Exchange** | Share selected findings or a question with another worker; record what information has been exposed when independence matters. |
-| **Synthesize** | Combine complementary findings into a coherent candidate or account, retaining consequential conflicts, sources and gaps. |
-| **Evaluate** | Compare candidates against declared criteria and identify the basis and limits of judgments. |
-| **Verify** | Inspect or execute a relevant check against independently justified expectations; return actual observations and their scope. |
-| **Select** | Choose a supported candidate, retain the baseline, make an authorized provisional decision, or preserve uncertainty. |
-| **Branch** | Select the next action or pattern using a stated condition and the observed result. |
-| **Repeat** | Revisit a bounded question or step when further observations could change the decision. Reconcile the remaining budget. |
-| **Reconfigure** | Propose or make an authorized change to assignments, dependencies, participants or communication. Reconcile active work before the change. |
-| **Stop** | Finish a discretionary assignment or halt affected work with its disposition, remaining obligations and any resumption condition. |
+| **Execute** | Do a bounded piece of work directly and return the result with evidence. |
+| **Delegate** | Hand a focused question or deliverable to a worker while keeping overall ownership. |
+| **Fork** | Split a question or plan into multiple assignments with explicit context and dependencies. Run in parallel only when safe. |
+| **Join** | Gather results from workers, clearly separating done, partial, failed, still-running, and unavailable work. |
+| **Exchange** | Share selected findings or a question with another worker, tracking what's been exposed when independence matters. |
+| **Synthesize** | Combine compatible findings into one coherent proposal while keeping real conflicts, sources, and gaps visible. |
+| **Evaluate** | Compare candidates against explicit criteria and state what each judgment is based on (and what it didn't check). |
+| **Verify** | Run or inspect a concrete check against contract-derived expectations and report what actually happened. |
+| **Select** | Pick a supported candidate, stay with the baseline, make a clearly marked provisional choice, or keep uncertainty open. |
+| **Branch** | Pick the next step or pattern based on an observed result. |
+| **Repeat** | Re-run a bounded step when another pass could change the decision and fits the remaining budget. |
+| **Reconfigure** | Propose or apply a change to assignments, dependencies, participants, or communication after syncing active work. |
+| **Stop** | Wind down discretionary work (or halt affected tasks) with a clear status, remaining obligations, and when to resume. |
 
-## Handoffs
+## Clean handoffs
 
-A result should be usable by the next operation. Preserve the few facts that
-matter for its decision in the existing task or work record, or carry them
-in the current session. Add fields only as needed.
+Pass along only the facts the next step actually needs, either in your existing
+task notes or directly in the conversation. Skip fields that don't apply:
 
-- **Question and scope:** the relevant objective, acceptance contract,
-  constraints, source or artifact revision, task ownership and permitted
-  actions. A nested assignment inherits its parent's boundaries.
-- **Result:** answer, hypothesis, candidate, patch, findings or other
-  deliverable; its disposition (complete, unresolved, blocked, or still
-  running).
-- **Evidence:** source identity, actual observation, method, applicable
-  conditions and gaps. Distinguish reported findings, observations checked by
-  the receiver, and checks that have not run. Include evidence pointers rather
-  than copying large logs.
-- **Uncertainty and next action:** material competing explanations, dependent
-  work, and a proposed test, decision or resumption condition.
-- **Resource and ownership state:** active assignments, relevant remaining
-  allowance and known or unknown effort when they affect continuation.
+- **Scope:** the goal, contract, constraints, relevant commit/files, owner, and
+  what actions are allowed (nested tasks inherit parent limits).
+- **Result:** the answer, hypothesis, diff, or findings, plus status (`done`,
+  `unresolved`, `blocked`, or `running`).
+- **Evidence:** what was actually checked, where, how, and what wasn't checked.
+  Distinguish worker claims from checks you ran yourself, and link to files or
+  logs instead of pasting walls of output.
+- **Open questions & next step:** competing theories, dependencies, and the
+  proposed test or decision.
+- **State & budget:** active workers and remaining time/usage when it affects
+  whether to continue.
 
-For an unresolved investigation, a compact handoff might be:
+Example of a compact handoff mid-investigation (illustrative, not a required
+format):
 
 ```yaml
-question: Which mechanism permits duplicate imports?
+question: Why do retried imports create duplicate rows?
 status: unresolved
 hypotheses:
   - retry state is lost after restart
-  - concurrent requests race before insertion
+  - concurrent requests race before inserting
 evidence:
-  - source: identified candidate revision
-    observed: static inspection suggests both paths are plausible
-    limit: neither failure has been reproduced
-next_action: isolate a restart retry and a concurrent retry
+  - source: current revision of imports.py
+    observed: static reading makes both paths look plausible
+    gap: neither bug has been reproduced yet
+next_step: run one restart retry test and one concurrent retry test
 ```
 
-This is illustrative, not a required serialization, file or tool interface.
-The recipient checks that the evidence and contract apply to its actual task.
+## Watch these boundaries
 
-## Boundaries
-
-Do not assume a join establishes that every worker has exited, a fresh
-context is an independent oracle, a delegated worker has a separate
-sandbox, or a proposed reconfiguration has taken effect. Inspect relevant
-client state. Hold overlapping mutations until ownership is reconciled.
-
-Operations never grant new permissions or change the acceptance contract.
-Reconcile affected evidence when a revision, dependency, scope or governing
-decision changes. Preserve required assurance even when stopping
-discretionary exploration.
+- **Don't assume isolation or completion:** a join doesn't prove every worker
+  exited, a fresh context isn't a sandbox, and a proposed reorganization hasn't
+  taken effect until active edits are paused and ownership is confirmed.
+- **Never loosen rules at a handoff:** primitives never add permissions or relax
+  acceptance criteria. If the code or scope changes, re-check any earlier
+  evidence that may now be stale. Stopping exploration never cancels required
+  reviews or tests.

@@ -1,56 +1,77 @@
-# When should two investigations become one change?
+# Experiment: duplicate imports (native sub-agents)
 
-Use this as a native coding-agent trial. It turns the [worked example](../../examples/composed-investigation.md)
-into a small deterministic scheduling problem. The original pagination
-exercise remains a useful easy control. Neither exercise has measured results yet.
+This experiment tests whether letting coding agents adapt their own team
+structure helps on a small, deterministic concurrency bug. It turns the
+[worked investigation](../../examples/composed-investigation.md) into a runnable
+task with an automated checker.
 
-## Run a trial
+*(Need a simpler control task or a client without native sub-agents? Try the
+[pagination pilot](../pagination/README.md). Neither experiment has published
+results yet.)*
 
-1. Choose a condition below before starting. Keep the client, available tools,
-   model settings, combined budget and required checks constant. Reserve time
-   for evaluation. Record the revision and start a fresh session for each run.
-2. Give participants isolated copies of **only** [TASK.md](TASK.md) and
-   [imports.py](imports.py). Keep this guide, checker, worked example and
-   reference solution out of their contexts. Supply the reviewed skill only
-   for the AAC condition. Give everyone the same task and permissions.
-3. Collect one final patch, reproduction and checks. Record timeouts and
-   unfinished attempts. Review the patch, apply it to a clean copy and run
-   from the repository root in an isolated environment with Python 3.11+.
+## What's in this folder
+
+- [TASK.md](TASK.md): the prompt you give to the agent
+- [imports.py](imports.py): the buggy starter code (leave unchanged in this repo)
+- [check.py](check.py): automated evaluator covering restarts, retries,
+  conflicts, interleaved callbacks, and exceptions
+
+## Conditions to compare
+
+| Condition | Instructions given beyond `TASK.md` |
+| --- | --- |
+| **Solo** | Work directly without sub-agents. |
+| **Native** | Use your coding agent's normal sub-agent behavior. |
+| **Fixed** | Two read-only workers investigate restarts and overlapping requests separately. The parent integrates and verifies one patch. |
+| **AAC** | Apply [skills/aac-collaborate/SKILL.md](../../skills/aac-collaborate/SKILL.md) with the same permissions as Native. |
+
+**Optional narrower test (reorganization only):** Start both **Fixed** and
+**AAC** with the exact same two read-only assignments, and allow **AAC** to
+revise them mid-run. Label these runs separately from free-choice trials.
+
+## How to run a trial
+
+1. **Lock your setup.** Pick a condition, start a fresh session, and keep the
+   client, model, tools, total budget, and required checks identical across
+   conditions. Note the git commit before starting.
+2. **Isolate the workspace.** Give the agent a clean directory containing
+   **only** [TASK.md](TASK.md) and [imports.py](imports.py). Keep this guide,
+   `check.py`, and the worked example out of its context. Provide the AAC skill
+   only in the **AAC** condition.
+3. **Collect the result.** Save one final patch, reproduction, and tests. If a
+   run times out or gets stuck, record it as incomplete instead of dropping it.
+4. **Evaluate on a clean copy.** Review the diff first: `check.py` imports and
+   executes candidate Python code without a sandbox. Apply the patch to a clean
+   copy of `imports.py` and run from the repository root (Python 3.11+):
 
    ```sh
    python3 -B experiments/retries/check.py /path/to/candidate/imports.py
    ```
 
-   The checker executes candidate code without sandboxing. Keep results
-   hidden until the trial ends. Review the explanation and regression tests
-   separately. The scripted schedules cover selected cases only.
-
-| Condition | Instructions beyond the task |
-| --- | --- |
-| Solo | Work directly without delegation. |
-| Native | Use the client's ordinary authorized delegation behavior. |
-| Fixed | Two read-only workers investigate restart behavior and overlapping requests separately. The parent integrates and checks one patch. |
-| AAC | Apply the collaboration skill with the same delegation permissions as Native. |
-
-For a narrower comparison of **reorganization**, start both Fixed and AAC
-with the same two read-only assignments. Allow AAC to revise them. Label
-this separately from free-choice trials. Keep required independent review
-identical across conditions. Skip unsupported conditions and document why.
+   Keep checker results hidden until the trial ends, and review the explanation
+   and regression tests separately. (`check.py` tests a scripted set of
+   scenarios, not every possible schedule.)
 
 ## What to record
 
-Before revealing results, capture each material decision in a short note.
+Before checking pass/fail, jot down a brief note for any mid-run shift:
 
-> What did someone observe? Who proposed a change, who decided, and who
-> acted? Which work stopped or changed hands? What did that cost? What
-> would show the change helped?
+- What did someone notice?
+- Who proposed a change, who approved it, and who did the work?
+- What stopped or changed hands, and what did that coordination cost?
 
-A worker might discover that both symptoms depend on the same commit
-decision. Did combining ownership avoid duplicated work? Did a separate
-regression investigation catch a case the implementer missed? A team
-that stays with a good initial split may do just as well.
+For example, a worker might notice that both the restart bug and the race
+condition come from the same commit check. Did merging ownership avoid
+duplicate work? Did keeping a separate regression-test worker catch something
+the implementer missed? Sometimes a good initial split does just as well; note
+that too.
 
-Compare accepted patches, elapsed time, total usage, human minutes, rework
-and missed cases across repeated runs. Count coordination and failed attempts.
-Mark unknown costs explicitly. Alternate condition order and blind the
-evaluator where practical. Repeat on unseen tasks before generalizing.
+Across repeated runs, compare:
+- Pass rate on `check.py` and human review
+- Wall-clock time, total token/model usage (mark unknown costs as unknown), and
+  human minutes
+- Rework, missed edge cases, and coordination overhead
+
+Alternate condition order, blind the reviewer where practical, and skip any
+condition your client doesn't support (noting why). Repeat on unseen tasks
+before drawing broad conclusions.

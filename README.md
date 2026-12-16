@@ -1,128 +1,150 @@
 # Adaptive Agent Collaboration
 
-When is a second agent worth calling? When should two workers combine
-their assignments, change direction or stop? AAC helps a coding agent
-revisit those decisions as evidence arrives. The parent remains responsible
-for the result.
+Coding agents usually work in one of two modes: do everything alone, or follow a
+rigid multi-agent pipeline. **Adaptive Agent Collaboration (AAC)** is a
+lightweight skill that helps a coding agent decide *as it works* when to stay
+solo, when to bring in another agent, how to settle disagreements with tests
+instead of debate, and when to simplify and finish.
+
+There is no runtime, framework, API key, or permanent agent team to set up.
+It's just plain Markdown instructions your coding agent can use today, plus two
+small Python experiments to test whether adaptive teamwork actually helps.
 
 | I want to… | Start here |
 | --- | --- |
-| Understand the collaboration patterns | [Illustrated user guide](USER_GUIDE.md) |
-| Try AAC on my own task | [Portable skill](skills/aac-collaborate/SKILL.md) · [Usage](#use-aac-in-a-coding-agent) |
-| See a team change course | [Worked investigation](examples/composed-investigation.md) |
-| Compare delegation strategies on a simple bug | [Manual pagination pilot](experiments/pagination/README.md) |
-| Test whether changing assignments helps | [Native retry experiment](experiments/retries/README.md) |
-| Understand the research questions | [Vision](VISION.md) |
+| See the collaboration patterns visually | [Illustrated user guide](USER_GUIDE.md) |
+| Try AAC on a real task right now | [Install & quick start](#try-it-in-30-seconds) · [Portable skill](skills/aac-collaborate/SKILL.md) |
+| See what adaptive teamwork looks like | [Practical scenarios](examples/native-subagents.md) · [Worked investigation](examples/composed-investigation.md) |
+| Test whether reorganizing sub-agents helps | [Retry experiment](experiments/retries/README.md) |
+| Compare delegation strategies by hand | [Pagination pilot](experiments/pagination/README.md) |
+| Read the long-term research idea | [Vision](VISION.md) |
 
-**Status** · Experimental. The examples are hypothetical. Client discovery
-and comparative benefits remain unverified. The automated tests exercise
-the manual protocol and evaluators, without running agents.
+## Try it in 30 seconds
 
-## Use AAC in a coding agent
+### Install the skill
 
-Start with the portable [aac-collaborate skill](skills/aac-collaborate/SKILL.md).
-Give your coding agent access to a reviewed revision of the skill using its
-supported skill mechanism, or ask it to read the file directly for one task.
-When adopting it for repeated work, check that a fresh ordinary session
-actually discovers and applies it.
-No AAC runtime, API key or permanent team is needed.
+Install `aac-collaborate` into your coding agent with [`skills`](https://skills.sh/):
 
-### Quick-start prompt
-
-Copy this prompt into your coding agent and replace the task placeholder:
-
-```text
-Read and apply the AAC collaboration skill at https://github.com/grove/adaptive-agent-collaboration.
-
-Adapt your collaboration strategy as the work progresses. Recruit additional agents where useful and authorized, preserve independent perspectives, resolve disagreements through evidence, and reorganize or simplify the collaboration when appropriate.
-
-Your task: [describe the task here].
+```sh
+npx skills@latest add grove/adaptive-agent-collaboration
 ```
 
-Use a reviewed revision when relying on AAC for repeated work. The agent
-should preserve the project's instructions, acceptance criteria and required
-checks, and report the result with supporting evidence and any consequential
-collaboration choices.
+Add `-g` to install it globally instead of just the current project, or `--list`
+to preview what will be installed first. After installing, check in a fresh
+session that your coding agent actually discovers and applies it.
 
-The skill also supports direct execution. It cannot grant delegation
-permission, create separate sandboxes, change model settings or enforce budgets.
-Use the controls actually exposed by your client. See the
-[native sub-agent examples](examples/native-subagents.md) for a practical
-investigation and contrasting cases to check before relying on the skill.
+### Or try it once with a prompt
 
-## Choose how to collaborate
+Copy this prompt into your coding agent and fill in your task:
 
-| Situation | Approach |
+```text
+Read and apply the AAC collaboration skill at https://github.com/grove/adaptive-agent-collaboration/blob/main/skills/aac-collaborate/SKILL.md
+
+Adapt how you collaborate as you learn more about the problem. Work solo when
+that's simplest, bring in extra agents only when they add real value, keep
+independent investigations separate at first, settle disagreements with tests,
+and simplify once the path is clear.
+
+Your task: [describe your task here]
+```
+
+AAC works with whatever sub-agent tools, permissions, and budgets your client
+already gives you. It cannot grant new permissions or create sandboxes, and if
+your client doesn't support sub-agents, the skill falls back cleanly to solo
+work. The primary agent always stays responsible for the final result and all
+project checks.
+
+## How an AAC agent decides what to do
+
+Start solo. Only add another agent when you can name the specific question it
+will answer or the independent work it can finish sooner.
+
+| What's happening | What to do |
 | --- | --- |
-| Routine, easily checked work | Direct execution |
-| Independent work with clear boundaries | Parallel delegation |
-| Unresolved technical uncertainty | Independent investigation |
-| Competing explanations with consequential differences | Reciprocal challenge and a discriminating test |
-| A consequential claim needs independent assessment | Independent review |
-| Uncertainty resolved or integration becomes the bottleneck | Reduce delegation and finish |
+| Straightforward task with clear checks | Work solo |
+| Independent pieces with clean boundaries | Split the work and run in parallel |
+| Real uncertainty about the cause or design | Have two agents investigate separately (no spoilers) |
+| Competing theories that lead to different fixes | Run the cheapest test that tells them apart |
+| High-stakes change that needs fresh eyes | Ask an independent reviewer |
+| The answer is clear, or coordination is slowing you down | Wind down extra agents and finish solo |
 
-## Compose collaboration patterns
+### Combining patterns on harder tasks
 
-A pattern's findings can become the input to another pattern. For complex
-tasks, combine direct execution, independent exploration, synthesis, focused
-challenge, verification and bounded refinement. Revise assignments or the
-composition as new evidence warrants; return to simpler execution when it
-suffices. Use the skill's optional [primitives](skills/aac-collaborate/references/primitives.md),
-[patterns](skills/aac-collaborate/references/patterns.md) and
-[composition guide](skills/aac-collaborate/references/composition.md).
+Complex tasks rarely fit a single pattern. An agent might start solo, spin up
+two independent investigators when a bug resists an obvious fix, run a quick
+test to settle their competing theories, merge two tangled tasks under one
+owner, and finish solo with an independent review.
 
-The [composed investigation](examples/composed-investigation.md) illustrates
-a native sub-agent route that changes as a bug investigation exposes coupled
-work. These are portable instructions and examples, not a runtime or
-validated orchestration protocol.
+When a task needs more structure, the skill links to three optional reference
+guides:
+- [Primitives](skills/aac-collaborate/references/primitives.md): shared names
+  for collaboration actions and clean handoffs
+- [Patterns](skills/aac-collaborate/references/patterns.md): building blocks
+  like parallel work, independent exploration, debate, synthesis, and review
+- [Composition](skills/aac-collaborate/references/composition.md): how to
+  chain patterns together and reorganize mid-task
 
-## Compare approaches
+See [examples/composed-investigation.md](examples/composed-investigation.md) for
+a step-by-step walkthrough of a team changing course mid-investigation.
 
-For native coding agents, try the [retry experiment](experiments/retries/README.md).
-It compares solo work, ordinary delegation, a fixed division of work and AAC.
-A second comparison starts two teams with the same assignments and lets one
-revise them. Both use the same task and an external checker.
+## Test it yourself
 
-### Manual comparison
+The repo includes two small, self-contained Python tasks with automated checkers
+so you can measure whether adaptive collaboration beats solo work or fixed
+teams.
 
-The [pagination pilot](experiments/pagination/README.md) is a separate teaching
-and evaluation exercise. Its runner coordinates manual handoffs across
-different sessions or people. It is useful even if the client does not support
-native sub-agents. Use Python 3.11+ from the repository root:
+### 1. Native sub-agent trial: duplicate imports
+
+The [retry experiment](experiments/retries/README.md) gives coding agents a
+buggy import service where two symptoms (restarts and overlapping requests) turn
+out to share a single root cause. It compares four setups (**Solo**, **Native**
+default delegation, **Fixed** locked-in investigators, and **AAC**), plus a
+focused test of mid-task reorganization.
+
+### 2. Manual pilot: missing feed entries
+
+The [pagination pilot](experiments/pagination/README.md) works even if your
+client has no native sub-agents. A small runner (`run.py`, Python 3.11+) guides
+you through pasting prompts and replies across separate sessions for four fixed
+strategies:
+
+| Strategy | How it works | What it tests |
+| --- | --- | --- |
+| `solo` | Worker A solves it alone | Can one agent get it right? |
+| `independent` | Workers A and B solve it separately; the owner reconciles | Is a second take worth the handoff? |
+| `challenge` | A and B each critique the other's first proposal once | Does a round of critique catch missed edge cases? |
+| `adaptive` | The owner reads A's report and either stops or brings in B + critique | Can we spend extra effort only when needed? |
+
+Run the repo's unit tests and try the manual runner from the repository root:
 
 ```sh
 python3 -B -m unittest -v
 python3 -B run.py adaptive
 ```
 
-The operator supplies isolated working copies, worker sessions and a budget.
-The runner executes a fixed protocol for each strategy:
+Note that `run.py` tests a fixed manual protocol, whereas the native skill
+adapts freely. Keep their results separate if you run evaluations.
 
-| Strategy | Who works on the problem | Question |
-| --- | --- | --- |
-| `solo` | A submits a patch directly | Can one worker solve it? |
-| `independent` | A and B propose patches separately. The owner reconciles them. | Does another proposal justify the handoff? |
-| `challenge` | A and B also examine each other's original proposals once. | Does criticism reveal a missed case? |
-| `adaptive` | The owner reads A's report and stops or requests B and a challenge round. | Can we reserve collaboration for unresolved questions? |
+## Project status
 
-The native skill can select or change patterns more freely. Results from
-the fixed manual protocol do not establish the skill's effectiveness.
-Keep the conditions separate if evaluating them.
+AAC is experimental. The worked examples are illustrative walkthroughs rather
+than benchmark logs, and neither experiment has published measurements yet. The
+automated tests verify `run.py` and the two experiment checkers without calling
+live agents.
 
 ## Relationship to AASE
 
-[Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering)
-defines how a project owns delivery, preserves acceptance criteria and verifies
-results. AAC studies a narrower decision within that process. Given an objective
-and a budget, how should workers share the investigation?
-
-Either project can be used independently. The project commissioning the work
-retains authority over acceptance, integration and release. Stopping a trial
-ends discretionary investigation. All required verification still applies.
+[Adaptive Agentic Software Engineering (AASE)](https://github.com/grove/adaptive-agentic-software-engineering)
+covers how a project governs delivery, acceptance criteria, and verification.
+AAC zooms in on one narrower question inside that process: given a task and a
+budget, how should agents organize their work together? Either project can be
+used on its own.
 
 ## Contributing
 
-Bring a small task where collaboration changed a decision or wasted effort.
-Include the starting state, what each worker saw, the competing explanations,
-an independent check and the cost or missing measurements. Failures and
-inconclusive comparisons are useful. See the [Apache 2.0 license](LICENSE).
+The most helpful contribution is a small, concrete task where multi-agent
+collaboration either changed the outcome or wasted effort. Share the starting
+state, what each agent saw, the check you ran, and the rough cost. Cases where
+solo work won are just as valuable as wins for delegation.
+
+Licensed under the [Apache 2.0 license](LICENSE).

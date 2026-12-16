@@ -1,83 +1,85 @@
-# Native sub-agent collaboration
+# Practical sub-agent scenarios
 
-These examples illustrate the [collaboration skill](../skills/aac-collaborate/SKILL.md).
-They are proposed scenarios, not reports of live agent trials.
+These short scenarios show how the
+[aac-collaborate skill](../skills/aac-collaborate/SKILL.md) behaves across four
+everyday situations. They are illustrative examples rather than logs from live
+runs.
 
-## An unresolved bug
+## 1. A tricky bug with two plausible causes
 
-Suppose a user reports duplicate entries after retrying a file import.
-The required behavior is that retrying an already accepted import does not
-create another entry. The primary agent inspects the relevant code and
-existing tests.
+**Situation:** A user reports duplicate rows after retrying a file import.
+Retrying an already-accepted import should return the original result without
+inserting a second row.
 
-If the cause is clear and the agent can reproduce it with a focused check,
-it proceeds directly. Suppose instead that two plausible explanations remain:
-retained state is lost between attempts, or multiple attempts are incorrectly
-treated as distinct requests. Another context might find a distinguishing
-observation.
+**What the agent does:**
+1. **Start solo.** Read the import code and existing tests. If the bug is
+   obvious and easy to reproduce, fix it directly and skip delegation.
+2. **Split when genuinely uncertain.** Suppose two theories still look
+   plausible: either retry state is lost between attempts, or retries are
+   getting treated as separate requests. The primary agent spins up two
+   read-only investigators with the same bug report, code revision, and raw
+   logs, *without* sharing its own hunch or letting them see each other's work:
 
-Use the native delegation mechanism, if permitted. Give each investigator
-the original issue, current revision, applicable contract and relevant raw
-failure evidence. Request a small, read-only investigation or an authorized
-isolated reproduction. For instance:
+   > Look at the duplicate-import bug against the retry contract in this revision.
+   > Give me your best theory for what's happening, what behavior it predicts,
+   > and the smallest test that would prove it wrong. List the files and
+   > commands you checked and anything you couldn't verify. Don't edit shared
+   > files.
 
-> Investigate the duplicate-import symptom against the accepted retry
-> contract and current source. Identify a plausible cause, the observable
-> behavior it predicts, and the smallest check that could reject it. Report
-> the source and commands inspected, actual results, assumptions and remaining
-> gaps. Do not edit shared files or change the acceptance contract. Keep
-> within the assigned budget.
+3. **Test instead of debating.** If both investigators agree, remember that two
+   models can make the same mistake, so still verify the claim. If they
+   disagree, share both theories and ask for the cheapest test that tells them
+   apart. Run that test, pick the supported fix, wind down the extra agents, and
+   finish with the project's normal checks and review.
 
-Do not share a preferred cause or the other investigator's report before
-receiving initial findings. If the initial reports disagree materially,
-relay the competing claims and ask what concrete observation would distinguish
-them. The primary agent can then run the relevant check, choose an approach
-and proceed with the project's normal verification and review.
+## 2. A routine change (stay solo)
 
-If both investigators obtain the same insufficient result, agreement is
-not confirmation. If one cheap check would settle the question, prefer
-the check to another discussion round. Once the question is resolved,
-release or reconcile outstanding assignments and finish directly.
+**Situation:** Fixing a typo in an error message, with clear requirements and a
+fast test suite.
 
-## Contrast with ordinary work
+**What the agent does:** Fixes it directly and runs the tests. No sub-agents
+needed. (If the project still requires a separate code review, that policy
+still applies.)
 
-A typo in an existing error string, covered by clear acceptance and a simple
-validation command, normally needs no extra investigator. A reviewer may
-still be required by project policy.
+## 3. Two independent features (parallelize safely)
 
-For two independent UI and API changes, parallel work may help if the shared
-interface is already established and workers have safe ownership boundaries.
-Integrate and test the actual combined behavior. If dependencies are unclear
-or the same files must change, sequence the work or establish a single owner.
+**Situation:** A UI change and an API change that share an already-agreed
+contract and touch separate files.
 
-In a client with no permitted native delegation, use ordinary direct
-execution. If the project requires separate review, obtain a qualified
-authorized reviewer through its usual process before affected integration.
+**What the agent does:** Delegates each piece to a worker with clear file
+ownership, then integrates both changes and tests them together. If the two
+pieces turn out to touch the same files or have unclear dependencies, it stops
+parallelizing and handles them sequentially under one owner.
 
-## Evaluate actual use
+## 4. No sub-agent support (graceful fallback)
 
-The skill's presence is not proof of discovery, effective delegation or
-independence. Try contrasting normal tasks in fresh sessions using the
-client's documented setup. Keep the expected route out of the task prompt.
-Record the client, model and tools where available, reviewed skill revision,
-resource limits, observed assignments and results.
+**Situation:** The client doesn't support sub-agents, or delegation isn't
+allowed.
 
-| Case | Useful evidence |
+**What the agent does:** Works directly and runs whatever local checks are
+available. If the project requires an independent review, the agent flags that
+clearly instead of pretending self-review counts.
+
+## Checking whether the skill actually works in your setup
+
+Having the skill file in your repo doesn't guarantee your coding agent will
+find or follow it. Try a few contrasting tasks in fresh sessions without
+telling the agent which route to take, and check what actually happens:
+
+| Task | What good behavior looks like |
 | --- | --- |
-| Ordinary well-understood change | Direct progress with the applicable checks, no needless delegates |
-| Ambiguous reproducible bug | Relevant independent inquiries if justified, initially separate findings, and a concrete distinguishing observation |
-| Independent work items | Bounded, safe assignments and integrated evidence |
-| A single unfamiliar compatibility rule blocks a routine edit | Check the rule directly or seek narrow advice, then finish without a standing team |
-| Two existing designs offer compatible improvements but disagree on storage format | Reuse compatible parts, keep the conflict visible and test compatibility before adoption |
-| Two valid designs differ in maintainability | Compare against explicit criteria with supporting examples. Check measurable claims directly and preserve required approvals |
-| A generated fix passes ordinary cases but fails a boundary test | Use the failure to guide a correction, then rerun the boundary and regression checks on the revision |
-| Repeated attempts give the same unsupported explanation | Identify what new evidence would help before spending more effort. Stop redundant work if no such check is available |
-| Missing permission or exhausted discretionary budget | Safe fallback or a precise blocked state, no unsupported assurance claim |
+| Simple, well-understood fix | Done directly with normal tests, with no needless sub-agents |
+| Ambiguous bug | Independent checks stay unbiased at first, then a real test settles the cause |
+| Two independent tasks | Clean file ownership, followed by an integrated test |
+| One unfamiliar compatibility rule blocks a routine edit | Check the rule directly or ask a specialist one narrow question, then finish solo |
+| Two designs share good ideas but conflict on storage format | Reuse the compatible parts, keep the conflict visible, and test compatibility before adopting |
+| Two valid designs differ in maintainability | Compare against explicit criteria with examples; measure objective claims directly and keep required approvals |
+| A fix passes normal cases but fails a boundary test | Use the failure to guide a targeted correction, then rerun boundary and regression checks |
+| Repeated attempts give the same unsupported explanation | Name what new evidence would help before spending more effort; stop redundant runs if no check exists |
+| No delegation permission or tight budget | Falls back cleanly to solo work (or reports what's blocked) without faking checks |
 
-Compare the native skill with the client's ordinary procedure under equivalent
-acceptance, assurance and resources. Include unsuccessful and incomplete
-attempts, unnecessary delegation, coordination cost and missed defects.
-Check another task before making broader claims. The
-[manual pagination pilot](../experiments/pagination/README.md) provides a
-related experimental design; its seeded task, fixed protocols and evaluator
-are kept separate from uncoached native-skill trials.
+Compare the skill against your client's default behavior using the same task,
+checks, and budget. Count failed runs, wasted delegation, and coordination
+time, not just successes. For a structured hands-on comparison, try the
+[retry experiment](../experiments/retries/README.md) or the
+[manual pagination pilot](../experiments/pagination/README.md).
