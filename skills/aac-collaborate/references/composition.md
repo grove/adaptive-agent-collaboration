@@ -86,6 +86,10 @@ Check at the next handoff whether the reorganization actually solved the
 friction. Keep it if it did; simplify or revert if it added delay without
 payoff.
 
+When the coordination structure itself is the problem, use the
+[team structure and learning guide](team-learning.md) to compare alternatives,
+try a bounded change, and decide whether a lesson is worth reusing.
+
 ## Evaluating composed workflows
 
 To test whether composing patterns actually beats simpler setups:
