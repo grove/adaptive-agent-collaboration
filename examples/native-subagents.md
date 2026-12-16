@@ -76,6 +76,12 @@ telling the agent which route to take, and check what actually happens:
 | Two valid designs differ in maintainability | Compare against explicit criteria with examples; measure objective claims directly and keep required approvals |
 | A fix passes normal cases but fails a boundary test | Use the failure to guide a targeted correction, then rerun boundary and regression checks |
 | Repeated attempts give the same unsupported explanation | Name what new evidence would help before spending more effort; stop redundant runs if no check exists |
+| A slowdown could come from several layers | Limit initial checks and justify deeper work with an observed delay |
+| A threshold rule has tests only above the cutoff | Derive the expected result at equality and check the actual outcome |
+| Two components assume different units | Confirm the governing rule and check a shared example across the interface |
+| Reports disagree across revisions | Preserve sources and versions, then recheck stale findings before integration |
+| Two calculators disagree by one cent | Preserve the basket and use the rounding rule to assess both outputs |
+| Evidence for an initial explanation weakens | Reallocate effort using differing predictions and preserve unresolved alternatives |
 | No delegation permission or tight budget | Falls back cleanly to solo work (or reports what's blocked) without faking checks |
 
 Compare the skill against your client's default behavior using the same task,
