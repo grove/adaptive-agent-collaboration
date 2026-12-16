@@ -72,6 +72,13 @@ and check at the next handoff whether it helped. If it didn't, or if
 coordination cost went up without payoff, simplify or revert. No separate log
 is needed for routine work.
 
+At a material handoff, compare the latest observation with the prediction.
+Keep the approach if it still helps, switch if a different check would change
+the decision, and stop optional work if neither applies. If effort is tight,
+deduct spent work, outstanding commitments and required checks before
+assigning more. For repeated failures, stalled reviews or uncertain trade-offs,
+use the [decision and recovery guide](references/recovery.md).
+
 ## 3. Delegate cleanly
 
 Give every sub-agent:
