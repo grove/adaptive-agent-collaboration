@@ -1,6 +1,6 @@
 ---
 name: aac-collaborate
-description: Select and adapt collaboration with native sub-agents for software engineering, investigation, design, and review. Use when deciding whether to delegate, when independent work or explanations could help, or when coordinating or resolving disagreement among agents.
+description: Select and adapt collaboration with native sub-agents for software engineering, investigation, design, and review. Use when deciding whether to delegate, when independent work or explanations could help, or when coordinating, composing, or adapting collaboration patterns and resolving disagreement among agents.
 ---
 
 # Adaptive agent collaboration
@@ -26,6 +26,12 @@ Choose a pattern that addresses the observed need:
 | Material uncertainty about the cause or approach | Obtain independently reasoned proposals or hypotheses. |
 | Consequential disagreement after independent work | Use reciprocal challenge to identify a discriminating observation. |
 | Required or useful independent assessment of a change | Consult a qualified reviewer with the actual contract, candidate and evidence. |
+
+When a task needs more than one collaboration pattern, read
+[composition](references/composition.md) for combining and revising patterns.
+Use [patterns](references/patterns.md) to select a procedure and
+[primitives](references/primitives.md) for its operations and handoffs.
+A small, direct task does not require these references or a workflow record.
 
 Do not create a fixed roster or require each pattern on every task.
 If delegation is unavailable or unauthorized, use direct work and feasible
@@ -76,8 +82,11 @@ approval practices. Do not weaken acceptance or treat an earlier result as
 current after a material change.
 
 Reconsider collaboration when evidence changes, attempts stop producing useful
-observations or review/integration capacity is saturated. Stop unnecessary
-delegation when the question is resolved, uncertainty is immaterial to the
+observations or review/integration capacity is saturated. Invite workers to
+report coordination problems and propose changes when they find them. Use the
+composition guidance for material changes to assignments or dependencies;
+reconcile authority, budget and active work before carrying them out. Stop
+unnecessary delegation when the question is resolved, uncertainty is immaterial to the
 next action, or further discretionary work cannot justify its cost within
 budget. Do not terminate required assurance to save effort. If supported,
 wait for or cancel outstanding workers as appropriate and verify ownership
