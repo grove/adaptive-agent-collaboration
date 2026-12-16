@@ -23,7 +23,8 @@ If delegation is unavailable or unauthorized, continue feasible work yourself.
 ## Give each worker a specific job
 
 Share the relevant requirements, revision, evidence, allowed actions, effort
-limit and expected result. Ask workers to flag overlap or a better split.
+limit and expected result. Ask workers to notify the lead as soon as they spot
+dependencies, duplicated effort or a better way to divide work.
 
 - For independent diagnoses, share the same raw evidence. Withhold your
   preferred answer and collect initial findings before sharing conclusions.
@@ -32,8 +33,9 @@ limit and expected result. Ask workers to flag overlap or a better split.
 
 ## Change course when the evidence changes
 
-If reports disagree, identify what each predicts and run the smallest test
-that distinguishes them. If you cannot test it, keep the uncertainty visible.
+If reports disagree, identify what each predicts and run the smallest checks
+that can distinguish them. Several causes may coexist; evidence for one does
+not rule out another. If you cannot test a claim, keep the uncertainty visible.
 Agreement alone proves nothing.
 
 Workers can propose a new split. The lead approves changes unless authority
