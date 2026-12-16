@@ -8,7 +8,8 @@ assignments, and remains responsible for the result.
 
 AAC is an early experiment. Native skill discovery and behavior have not yet
 been validated in particular clients. There are no comparative agent results
-yet.
+yet. See the [vision](VISION.md) for AAC's longer-term direction, research
+questions and relationship to AASE.
 
 ## Use AAC in a coding agent
 
