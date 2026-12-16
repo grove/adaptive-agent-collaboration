@@ -1,15 +1,21 @@
 # Adaptive Agent Collaboration
 
-When is a second agent worth calling? AAC explores that question through
-practical collaboration patterns and small, repeatable experiments. Its primary
-use is inside a coding agent that can delegate to native sub-agents. The parent
-agent chooses whether another reasoning context is useful, coordinates bounded
-assignments, and remains responsible for the result.
+When is a second agent worth calling? When should two workers combine
+their assignments, change direction or stop? AAC helps a coding agent
+revisit those decisions as evidence arrives. The parent remains responsible
+for the result.
 
-AAC is an early experiment. Native skill discovery and behavior have not yet
-been validated in particular clients. There are no comparative agent results
-yet. See the [vision](VISION.md) for AAC's longer-term direction, research
-questions and relationship to AASE.
+| I want to… | Start here |
+| --- | --- |
+| Try AAC on my own task | [Portable skill](skills/aac-collaborate/SKILL.md) · [Usage](#use-aac-in-a-coding-agent) |
+| See a team change course | [Worked investigation](examples/composed-investigation.md) |
+| Compare delegation strategies on a simple bug | [Manual pagination pilot](experiments/pagination/README.md) |
+| Test whether changing assignments helps | [Native retry experiment](experiments/retries/README.md) |
+| Understand the research questions | [Vision](VISION.md) |
+
+**Status** · Experimental. The examples are hypothetical. Client discovery
+and comparative benefits remain unverified. The automated tests exercise
+the manual protocol and evaluators, without running agents.
 
 ## Use AAC in a coding agent
 
@@ -60,7 +66,14 @@ a native sub-agent route that changes as a bug investigation exposes coupled
 work. These are portable instructions and examples, not a runtime or
 validated orchestration protocol.
 
-## Run a controlled comparison
+## Compare approaches
+
+For native coding agents, try the [retry experiment](experiments/retries/README.md).
+It compares solo work, ordinary delegation, a fixed division of work and AAC.
+A second comparison starts two teams with the same assignments and lets one
+revise them. Both use the same task and an external checker.
+
+### Manual comparison
 
 The [pagination pilot](experiments/pagination/README.md) is a separate teaching
 and evaluation exercise. Its runner coordinates manual handoffs across

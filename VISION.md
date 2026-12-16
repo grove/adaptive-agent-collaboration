@@ -131,8 +131,9 @@ permissions, budgets, integration and release.
 
 The initial building blocks are the
 [portable collaboration skill](skills/aac-collaborate/SKILL.md),
-[practical examples](examples/native-subagents.md) and a
-[controlled comparison](experiments/pagination/README.md). These let us
+[practical examples](examples/native-subagents.md), a
+[manual comparison](experiments/pagination/README.md) and a
+[native reorganization experiment](experiments/retries/README.md). These let us
 experiment using existing coding agents, including direct work and native
 sub-agent delegation, without requiring an additional runtime.
 
