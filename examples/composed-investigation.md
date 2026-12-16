@@ -6,6 +6,11 @@ This worked scenario illustrates how to use the
 delegation. It is hypothetical; file changes, observations and trial results
 below describe possible behavior, not actual execution or measured benefits.
 
+To try a related problem, see the [retry experiment](../experiments/retries/README.md).
+It models overlapping requests with a deterministic callback and preserves
+a store across service restarts. Its starter can exhibit both failures,
+so the hypothetical observations below are specific to this example.
+
 ## Task
 
 An import service sometimes creates duplicate entries when the same accepted

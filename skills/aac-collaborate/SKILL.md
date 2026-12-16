@@ -17,7 +17,10 @@ consequence of a mistake, dependencies, ability to check the result, cost of
 another context and remaining budget. Use deterministic tools when they can
 resolve the question. Reserve capacity for required assurance and integration.
 
-Choose a pattern that addresses the observed need:
+Before adding a worker, name the decision their result could change or
+the independent work they could finish sooner. If a local check can answer
+the question more cheaply, run it first. Use the following patterns as
+starting points. Adapt or combine them when another arrangement fits better.
 
 | Need | Pattern |
 | --- | --- |
@@ -38,6 +41,23 @@ If delegation is unavailable or unauthorized, use direct work and feasible
 checks. If required independent assurance cannot be obtained, report the
 specific blocked acceptance or integration decision and continue unaffected
 authorized work. Do not describe self-review as independent.
+
+## Reconsider the plan
+
+Look for observable reasons to revisit a decision even when the current
+answer seems convincing. These cues invite a check, never automatic delegation.
+
+| Observation | Smallest useful response |
+| --- | --- |
+| Tests pass but never exercise a consequential requirement | Construct a counterexample or seek an independent assessment of that gap. |
+| Repeated attempts produce the same failure without new evidence | Identify a different prediction or ask a fresh investigator for one. |
+| Two workers discover the same shared constraint | Reconcile active work, then give the coupled change one owner. Keep a separate check if useful. |
+| Review is backing up or workers repeat each other's findings | Pause new assignments and integrate what is ready. |
+
+For a material change, identify the problem, the smallest adjustment and
+what would show it helped. Check the result at the next handoff. Simplify
+or reverse the change if the original problem persists or costs increase
+without a compensating benefit. No separate log is needed for routine work.
 
 ## Delegate deliberately
 
