@@ -1,9 +1,7 @@
 # Composing and adapting patterns
 
-One pattern's output can feed straight into the next. Combine pieces from
-[patterns.md](patterns.md) using the [primitives](primitives.md), adding only as
-much structure as the task actually warrants. Treat a plan as a scratchpad for
-the next useful move, never a script you have to finish.
+Combine [patterns](patterns.md) when a result changes the question.
+Skip any step that no longer affects the decision. Preserve required checks.
 
 ## Six ways to combine patterns
 
@@ -47,63 +45,23 @@ constraint:
 The synthesized option doesn't have to win, and a judge's ranking isn't final
 approval. If the right design is already obvious, skip steps 1–3 completely.
 
-## Keep handoffs honest
-
-Pass the *evidence* forward, not just a headline conclusion:
-
-- A plausible diagnosis from exploration is input to a reproduction, not a
-  verified fix.
-- A passing unit test doesn't prove an untested integration path works.
-- A sub-pattern finishing doesn't mean the overall task is done; the original
-  requirements and checks still govern.
-- Keep initial independent reports unexposed until you deliberately share them;
-  once a worker sees a hunch, it's no longer an independent view.
-- Re-check earlier evidence whenever the code or base commit changes, and count
-  all retries, reviews, and coordination toward the same budget.
-
 ## Reorganizing mid-task
 
 Encourage workers to report coordination friction alongside technical findings:
 coupled files, duplicated investigation, newly unblocked work, missing context,
 or review backlogs.
 
-When someone proposes a better split, compare the small change against staying
-put, and follow four quick steps before switching:
+Compare the proposed split with staying put. What delay or error should
+it prevent? Which dependencies, active edits and remaining resources change?
 
-1. **Check the blast radius:** which workers, dependencies, files, and budget
-   does the change affect?
-2. **Confirm who can approve it:** with parent-controlled sub-agents, the
-   primary agent approves and applies the change. A worker only re-assigns work
-   directly if it actually has standing authority to do so.
-3. **Sync in-flight work:** make sure the previous worker has stopped or handed
-   off its scope before anyone else edits overlapping files. Pause contested
-   areas if ownership isn't clear while keeping unrelated work moving.
-4. **Hand off cleanly:** pass the contract, current commit, key findings,
-   remaining budget, and next step, and re-verify any prior assumptions that
-   might now be stale.
+The lead approves and applies the change unless the worker already has that
+authority. Pause contested edits while unrelated work continues. Use a
+[clean handoff](primitives.md#transfer-ownership) before transferring edits.
 
-Check at the next handoff whether the reorganization actually solved the
-friction. Keep it if it did; simplify or revert if it added delay without
-payoff.
+At the next handoff, check the predicted benefit. For example, combining
+two owners may eliminate conflicting changes but leave review blocked.
+Keep the single owner and redirect spare effort to a missing check only
+if it can unblock review. Reverse changes that add cost without benefit.
 
-When the coordination structure itself is the problem, use the
-[team structure and learning guide](team-learning.md) to compare alternatives,
-try a bounded change, and decide whether a lesson is worth reusing.
-
-## Evaluating composed workflows
-
-To test whether composing patterns actually beats simpler setups:
-
-- Compare solo work, a single pattern, a fixed composition, and an adaptive
-  composition under the same rules, checks, and total budget.
-- Isolate one change at a time when you can (e.g., independent exploration with
-  vs. without a challenge round, or fixed vs. adaptive starting from the exact
-  same split).
-- Include easy tasks (where big workflows should *not* trigger), failed runs,
-  and fresh problems not used to tune the prompts.
-- Track total effort, wait times, rework, who spotted/proposed/executed any
-  reorganization, and independently verified outcomes.
-
-See the
-[worked investigation](https://github.com/grove/adaptive-agent-collaboration/blob/main/examples/composed-investigation.md)
-for a full walkthrough of an adaptive route in action.
+For recurring problems, [compare team structures](team-learning.md) and
+test the proposed change against a simpler alternative.

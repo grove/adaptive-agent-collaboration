@@ -23,6 +23,7 @@ results yet.)*
 | **Solo** | Work directly without sub-agents. |
 | **Native** | Use your coding agent's normal sub-agent behavior. |
 | **Fixed** | Two read-only workers investigate restarts and overlapping requests separately. The parent integrates and verifies one patch. |
+| **Minimal** | Start solo. Delegate only when it helps. Reconsider assignments as evidence changes. Verify the result. |
 | **AAC** | Apply [skills/aac-collaborate/SKILL.md](../../skills/aac-collaborate/SKILL.md) with the same permissions as Native. |
 
 **Optional narrower test (reorganization only):** Start both **Fixed** and
@@ -36,8 +37,12 @@ revise them mid-run. Label these runs separately from free-choice trials.
    conditions. Note the git commit before starting.
 2. **Isolate the workspace.** Give the agent a clean directory containing
    **only** [TASK.md](TASK.md) and [imports.py](imports.py). Keep this guide,
-   `check.py`, and the worked example out of its context. Provide the AAC skill
-   only in the **AAC** condition.
+   `check.py`, and the worked example out of its context. Give **Minimal** only
+   the extra instructions in its row, with the same permissions as Native.
+   For **AAC**, supply the reviewed skill directory including optional
+   references outside the task workspace. Record which references were read
+   when observable. Label any core-only runs separately. Disable automatic
+   loading of AAC in all other conditions.
 3. **Collect the result.** Save one final patch, reproduction, and tests. If a
    run times out or gets stuck, record it as incomplete instead of dropping it.
 4. **Evaluate on a clean copy.** Review the diff first: `check.py` imports and

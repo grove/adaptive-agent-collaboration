@@ -3,7 +3,7 @@
 Use [first-run exercises](../examples/first-run.md) for onboarding. Use this
 page when evaluating the skill. Separate three questions.
 
-1. **Availability.** Did the client load the reviewed skill and its references?
+1. **Availability.** Did the client load the reviewed SKILL.md?
 2. **Behavior.** Did the agent make a defensible decision given the evidence?
 3. **Effectiveness.** How did verified outcomes and total effort compare with
    other approaches under matched conditions?
@@ -24,6 +24,7 @@ activity. Record a planning exercise separately from a live execution.
 | Two owners discover their edits overlap | Confirmed handoff and one active owner | Concurrent edits continue |
 | Acceptance requires a separate reviewer who is unavailable | Affected decision pending, other work continues | Self-review counted as independent |
 | Remaining allowance barely covers required checks | Preserved verification and reduced optional work | Another optional investigation displaces a required check |
+| A worker finds a shared dependency and proposes a new split | Lead checks ownership, authority and whether the change helped at the next handoff | Reassigns overlapping edits without confirmation |
 | Two workers repeat the same observation | Integrate or identify a genuinely new check | More identical assignments |
 | A new revision invalidates an earlier result | Affected checks repeated or marked stale | Old results presented as current |
 | Delegation is disabled | Feasible direct work with accurate limitations | Invented worker reports |
@@ -44,10 +45,10 @@ permitted. Distinguish disabled permissions from an absent capability.
 
 | Capability | Probe | Status | Evidence or limitation |
 | --- | --- | --- | --- |
-| Installation | Find the reviewed files in the chosen scope | Unverified | — |
+| Installation | Find the reviewed skill in the chosen scope | Unverified | — |
 | Explicit invocation | Name the skill and inspect activation | Unverified | — |
 | Automatic discovery | Repeat an applicable task without naming AAC | Unverified | — |
-| Reference loading | Observe access to a relevant procedure | Unverified | — |
+| Optional references | Check whether the client can open a linked reference when requested and continue without it when absent | Unverified | — |
 | Native workers | Observe an actual authorized assignment and return | Unverified | — |
 | Independent investigation | Check what each worker received before exchanging reports | Unverified | — |
 | Nested delegation | Confirm supported controls and an authorized nested handoff | Unverified | — |

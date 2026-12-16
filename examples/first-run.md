@@ -57,8 +57,8 @@ tests planning. It cannot demonstrate that live workers actually stopped.
 | Symptom | Next check |
 | --- | --- |
 | Slash command missing | Try invoking the skill by name. Verify the installation scope and reopen the session. |
-| Agent cannot open the URL | Supply the reviewed skill directory with its references locally. |
-| Only the main file loads | Ask the agent to find the relevant file under references and identify what it read. |
+| Agent cannot open the URL | Supply a reviewed copy of SKILL.md locally. |
+| An optional reference is missing | Continue with the core. For the full set, install the reviewed skill directory with its references. |
 | No workers appear | Check whether the task benefits from a worker and whether delegation is supported and allowed. |
 | A required independent review is unavailable | Continue unaffected checks and mark the affected decision pending. |
 

@@ -12,8 +12,8 @@ observations. It never invokes agents, runs patches or decides acceptance.
 2. Record a setup ID for the task revision, client, model, tools, skill
    revision under test, resource limits, checker, review rubric and protocol.
    Keep an accompanying setup description. Change the ID if these change.
-3. Compare solo, ordinary native delegation, fixed assignments, a named
-   single pattern and free-choice AAC where supported. For a narrower test,
+3. Compare solo, ordinary native delegation, fixed assignments, a minimal
+   prompt and free-choice AAC where supported. For a narrower test,
    use a separate setup with identical starting assignments and allow only
    AAC to reorganize. Keep manual pagination trials in a separate dataset.
 4. Preselect repeat counts, alternate condition order, isolate sessions,

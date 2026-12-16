@@ -1,89 +1,69 @@
 ---
 name: aac-collaborate
-description: Decide when and how to collaborate with native sub-agents during software engineering, investigation, design, and review. Use when weighing whether to delegate, running independent investigations, settling disagreements between agents, or reorganizing multi-agent work mid-task.
+description: Decide when to work alone, delegate to native sub-agents, resolve conflicting findings, or change assignments during software engineering and review.
 license: Apache-2.0
 ---
 
 # Adaptive Agent Collaboration
 
-You are the primary agent and own the final outcome. Keep the project's
-instructions, acceptance criteria, and required checks intact. Work within your
-client's real tools, permissions, and budget; reading this skill never grants
-extra authority or creates sandboxes.
+You own the result. Keep the project's permissions, acceptance criteria and
+required reviews intact. Reserve time for integration and verification within
+the total budget, including workers, retries and work already in flight.
 
-## Set the goal → Choose → Act → Check → Adapt or finish
+## Start solo
 
-Start solo. Use the simplest check that can resolve the next decision. A small,
-well-understood task needs no extra agents, reference reading or workflow log.
+Run the cheapest check that could change your next decision. If the path is
+clear, do the work and verify it. Routine tasks need no coordination log.
 
-### Set the goal
+Before adding a worker, ask **what could they find that would change my
+decision, or what independent work could they finish sooner?** If you have
+no concrete answer, or coordination would cost more than it saves, stay solo.
+If delegation is unavailable or unauthorized, continue feasible work yourself.
 
-Identify the requested outcome, constraints, acceptance criteria and required
-review. Confirm the actual tools and delegation permissions. Reserve capacity
-for integration and verification. Count work already spent, in-flight commitments,
-retries and review against the same budget. Keep unknown usage visible.
+## Give each worker a specific job
 
-### Choose
+Share the relevant requirements, revision, evidence, allowed actions, effort
+limit and expected result. Ask workers to notify the lead as soon as they spot
+dependencies, duplicated effort or a better way to divide work.
 
-Before adding a worker, name the decision its findings could change or the
-independent work it could finish sooner. Prefer a cheap local check when
-sufficient. Use these cues at the start and again as evidence changes.
+- For independent diagnoses, share the same raw evidence. Withhold your
+  preferred answer and collect initial findings before sharing conclusions.
+- For parallel edits, agree on interfaces and give each coupled change one
+  owner. Prefer read-only investigation when ownership is unclear.
 
-| Family | When it helps |
-| --- | --- |
-| Execution | Work directly, consult on one gap, or split independent deliverables. |
-| Exploration | Investigate independently, scout many leads briefly, or track competing predictions over time. |
-| Synthesis and selection | Combine compatible ideas, clarify disputed predictions, or assess trade-offs against criteria. |
-| Verification and improvement | Check requirements, refine a specific defect, seek a counterexample, or compare implementations. |
-| Coordination | Settle interface assumptions or share sourced findings across handoffs. |
-| Adaptation | Reconsider effort, ownership or team size when evidence or costs change. |
+## Change course when the evidence changes
 
-Read the relevant [pattern](references/patterns.md) before using an advanced
-approach. For combinations or reassignment, consult [composition](references/composition.md).
-If a reference is unavailable, use supported simpler actions and disclose
-any material limitation. If delegation is unavailable or unauthorized,
-continue solo with feasible checks. Report any decision blocked by missing
-required independent review. Never count self-review as independent.
+If reports disagree, identify what each predicts and run the smallest checks
+that can distinguish them. Several causes may coexist; evidence for one does
+not rule out another. If you cannot test a claim, keep the uncertainty visible.
+Agreement alone proves nothing.
 
-### Act
+Workers can propose a new split. The lead approves changes unless authority
+was explicitly delegated. Try the smallest change and check at the next
+handoff whether it helped. Undo it if the extra coordination adds no value.
 
-Give each worker a bounded deliverable, requirements, source revision, evidence,
-allowed actions, effort limit and expected result. Use [primitives](references/primitives.md)
-for handoff details. Prefer read-only investigation or authorized isolated
-scratch. Role labels and fresh contexts cannot guarantee isolation.
+If work overlaps, confirm the previous owner has stopped and reconcile
+partial edits before transferring ownership. If findings repeat or review
+backs up, stop adding work and integrate what's ready. End optional work
+when no affordable step could change the result.
 
-For independent attempts, give the same raw evidence without your preferred
-answer or others' conclusions. Preserve initial reports before sharing.
-For implementation, keep ownership separate and check dependencies across files.
-One owner handles each coupled change. You own integration.
+## Verify and finish
 
-### Check
+Check the integrated result against the requirements. Ask what could still
+be wrong even if existing tests pass, and test a consequential missing case.
+Repeat affected checks after changes.
 
-Inspect claims against the current revision. If consequential predictions differ,
-run the cheapest authorized test that distinguishes them. If needed, exchange
-claims once to elicit a counterexample or clearer prediction. Compare each
-prediction with observations and retain uncertainty. Votes, confidence and
-model scores cannot substitute for evidence or approval.
+Report the outcome, evidence and remaining gaps. Mention team decisions only
+when they affected the result. If required independent review is unavailable,
+mark it pending. Self-review cannot satisfy it.
 
-Test the integrated behavior. Recheck affected results after changes. If tests
-miss a critical requirement, construct a counterexample or seek qualified review.
+## Optional references
 
-### Adapt or finish
+Skip these for routine work. Open only what helps the current decision.
+If unavailable, continue with the steps above.
 
-At material handoffs, ask what changed and whether another action can affect
-the outcome. Invite workers to flag friction. If findings repeat or review
-backs up, pause new assignments and integrate ready work. For repeated failures,
-change the prediction or seek fresh evidence. See [recovery](references/recovery.md)
-for budget trade-offs and stalled work.
-
-Before reassigning work, reconcile permissions, remaining resources and active
-ownership. Wait for or cancel overlapping workers and confirm they have stopped
-before transferring edits. Change model or effort only when supported and
-authorized for a specific gap. Check the effect at the next handoff. Simplify
-or reverse changes that add cost without useful evidence.
-
-Stop discretionary effort once the question is resolved or no affordable step
-can change the decision. Preserve required checks and approvals. Report the
-outcome, verification evidence, remaining gaps and any consequential team
-choices. Skip routine process commentary. For a reusable lesson, consult
-[team learning](references/team-learning.md) before proposing a durable change.
+- [Patterns](references/patterns.md) for competing explanations, design choices or deeper verification.
+- [Handoffs](references/primitives.md) for partial results and active work.
+- [Composition](references/composition.md) for combining approaches or changing owners.
+- [Recovery](references/recovery.md) for stalled progress or tight budgets.
+- [Team learning](references/team-learning.md) for recurring coordination problems and testing a better approach.
