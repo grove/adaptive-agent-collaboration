@@ -30,8 +30,17 @@ npx skills@latest add grove/adaptive-agent-collaboration
 ```
 
 Add `-g` to install it globally instead of just the current project, or `--list`
-to preview what will be installed first. After installing, check in a fresh
-session that your coding agent actually discovers and applies it.
+to preview what will be installed first.
+
+Once installed, invoke it in your coding agent in any of three ways:
+
+- **Slash command (most reliable):** `/aac-collaborate <your task>`
+- **By name:** `"Use the aac-collaborate skill to <your task>"`
+- **Automatic:** describe a complex task and mention sub-agents if helpful
+  (check in a fresh session that your client actually loads the skill)
+
+State the goal, constraints, and checks, and let the agent decide whether extra
+sub-agents are worth it rather than prescribing a pattern up front.
 
 ### Or try it once with a prompt
 

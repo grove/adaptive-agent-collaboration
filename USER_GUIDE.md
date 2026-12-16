@@ -342,14 +342,15 @@ See [composition.md](skills/aac-collaborate/references/composition.md) and the
    npx skills@latest add grove/adaptive-agent-collaboration
    ```
 
-   *(Add `-g` for a global install, or ask your agent to read `SKILL.md`
-   directly for a one-off task.)*
-2. State the goal, requirements, and any budget or permission limits.
-3. Let the agent choose patterns as evidence arrives. If you adopt it for
-   everyday work, verify in a fresh session that your client actually loads and
-   follows it.
+   *(Add `-g` for a global install, or skip installing and use the URL prompt
+   below for a one-off task.)*
+2. Invoke it with `/aac-collaborate <your task>`, mention `aac-collaborate` by
+   name in your prompt, or describe a complex task and let your client load it
+   automatically (check in a fresh session that auto-loading actually fires).
+3. State the goal, requirements, and any budget or permission limits without
+   prescribing a collaboration pattern. Let the agent adapt as evidence arrives.
 
-Here's a prompt you can copy and adapt:
+To try AAC once without installing the skill, copy and adapt this prompt:
 
 ```text
 Read and apply the AAC collaboration skill at
