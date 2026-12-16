@@ -1,100 +1,75 @@
 # Adaptive Agent Collaboration
 
-Coding agents usually work in one of two modes: do everything alone, or follow a
-rigid multi-agent pipeline. **Adaptive Agent Collaboration (AAC)** is a
-lightweight skill that helps a coding agent decide *as it works* when to stay
-solo, when to bring in another agent, how to settle disagreements with tests
-instead of debate, and when to simplify and finish.
+**AAC helps a coding agent decide when to work alone, when to collaborate,
+and when to change its approach.** The lead agent stays responsible for the
+result and all required checks. AAC is a portable Markdown skill. It uses
+the tools and permissions your client already provides.
 
-There is no runtime, framework, API key, or permanent agent team to set up.
-It's just plain Markdown instructions your coding agent can use today, plus two
-small Python experiments to test whether adaptive teamwork actually helps.
-
-| I want to… | Start here |
-| --- | --- |
-| See the collaboration patterns visually | [Illustrated user guide](USER_GUIDE.md) |
-| Try AAC on a real task right now | [Install & quick start](#try-it-in-30-seconds) · [Portable skill](skills/aac-collaborate/SKILL.md) |
-| See what adaptive teamwork looks like | [Practical scenarios](examples/native-subagents.md) · [Worked investigation](examples/composed-investigation.md) |
-| Test whether reorganizing sub-agents helps | [Retry experiment](experiments/retries/README.md) |
-| Compare delegation strategies by hand | [Pagination pilot](experiments/pagination/README.md) |
-| Read the long-term research idea | [Vision](VISION.md) |
+[Try a first task](examples/first-run.md) · [Explore the illustrated guide](USER_GUIDE.md) · [Compare approaches](#test-it-yourself) · [Read the vision](VISION.md)
 
 ## Try it in 30 seconds
 
 ### Install the skill
 
-Install `aac-collaborate` into your coding agent with [`skills`](https://skills.sh/):
+In your project, with Node.js and npm available, use the [skills CLI](https://skills.sh/).
 
 ```sh
 npx skills@latest add grove/adaptive-agent-collaboration
 ```
 
-Add `-g` to install it globally instead of just the current project, or `--list`
-to preview what will be installed first.
+Use `--list` to preview the skills or `-g` for a global installation.
+Open a fresh session. Ask the agent to use `aac-collaborate` by name, or
+invoke `/aac-collaborate` if your client supports slash commands.
 
-Once installed, invoke it in your coding agent in any of three ways:
+```text
+Use aac-collaborate. Correct "Recieve order" and preserve the capitalization.
+Return the corrected label and say how you checked it. Do not edit files.
+```
 
-- **Slash command (most reliable):** `/aac-collaborate <your task>`
-- **By name:** `"Use the aac-collaborate skill to <your task>"`
-- **Automatic:** describe a complex task and mention sub-agents if helpful
-  (check in a fresh session that your client actually loads the skill)
-
-State the goal, constraints, and checks, and let the agent decide whether extra
-sub-agents are worth it rather than prescribing a pattern up front.
+Expect **Receive order**. A direct spelling check is enough. Check the client's
+skill indicator or file-read history if available. A correct answer alone
+cannot establish activation. [Try two harder tasks and troubleshoot setup](examples/first-run.md).
 
 ### Or try it once with a prompt
 
-Copy this prompt into your coding agent and fill in your task:
+Give your agent the [skill directory](skills/aac-collaborate) including its
+references, or use this prompt if the agent can read GitHub links.
 
 ```text
-Read and apply the AAC collaboration skill at https://github.com/grove/adaptive-agent-collaboration/blob/main/skills/aac-collaborate/SKILL.md
-
-Adapt how you collaborate as you learn more about the problem. Work solo when
-that's simplest, bring in extra agents only when they add real value, keep
-independent investigations separate at first, settle disagreements with tests,
-and simplify once the path is clear.
-
-Your task: [describe your task here]
+Read and apply https://github.com/grove/adaptive-agent-collaboration/blob/main/skills/aac-collaborate/SKILL.md
+Use the references beside it as needed. Tell me if you cannot access the skill.
+My goal is [outcome]. Respect [constraints]. Verify with [checks].
 ```
 
-AAC works with whatever sub-agent tools, permissions, and budgets your client
-already gives you. It cannot grant new permissions or create sandboxes, and if
-your client doesn't support sub-agents, the skill falls back cleanly to solo
-work. The primary agent always stays responsible for the final result and all
-project checks.
+For repeatable use, choose a reviewed revision. Delegation depends on client
+support and permission. AAC can still guide solo work. A required independent
+review remains outstanding until a qualified reviewer performs it.
 
 ## How an AAC agent decides what to do
 
-Start solo. Only add another agent when you can name the specific question it
-will answer or the independent work it can finish sooner.
+**Set the goal → Choose → Act → Check → Adapt or finish.** For example,
+a lead investigating duplicate orders might start by replaying one request.
+If the failure is clear, fix it and verify. If two explanations survive,
+compare their predictions and run a test that separates them. When the test
+settles the question, finish with the smallest team needed.
 
-| What's happening | What to do |
-| --- | --- |
-| Straightforward task with clear checks | Work solo |
-| Independent pieces with clean boundaries | Split the work and run in parallel |
-| Real uncertainty about the cause or design | Have two agents investigate separately (no spoilers) |
-| Competing theories that lead to different fixes | Run the cheapest test that tells them apart |
-| High-stakes change that needs fresh eyes | Ask an independent reviewer |
-| The answer is clear, or coordination is slowing you down | Wind down extra agents and finish solo |
+The [illustrated guide](USER_GUIDE.md#pick-a-pattern) groups 16 patterns into
+six families. The [worked investigation](examples/composed-investigation.md)
+shows a team changing course. See [practical scenarios](examples/native-subagents.md)
+for contrasting cases.
 
 ### Combining patterns on harder tasks
 
-Complex tasks rarely fit a single pattern. An agent might start solo, spin up
-two independent investigators when a bug resists an obvious fix, run a quick
-test to settle their competing theories, merge two tangled tasks under one
-owner, and finish solo with an independent review.
+The [skill](skills/aac-collaborate/SKILL.md) directs the agent to the relevant
+reference as needed. You can start without reading the catalog.
 
-When a task needs more structure, the skill links to three optional reference
-guides:
-- [Primitives](skills/aac-collaborate/references/primitives.md): shared names
-  for collaboration actions and clean handoffs
-- [Patterns](skills/aac-collaborate/references/patterns.md): building blocks
-  like parallel work, independent exploration, debate, synthesis, and review
-- [Composition](skills/aac-collaborate/references/composition.md): how to
-  chain patterns together and reorganize mid-task
-
-See [examples/composed-investigation.md](examples/composed-investigation.md) for
-a step-by-step walkthrough of a team changing course mid-investigation.
+| Question | Reference |
+| --- | --- |
+| What can a worker do and hand back? | [Primitives](skills/aac-collaborate/references/primitives.md) |
+| Which approach fits the task? | [Patterns](skills/aac-collaborate/references/patterns.md) |
+| How can the team combine or switch approaches? | [Composition](skills/aac-collaborate/references/composition.md) |
+| What if progress stalls or resources run low? | [Recovery](skills/aac-collaborate/references/recovery.md) |
+| When should a team reuse a lesson? | [Team learning](skills/aac-collaborate/references/team-learning.md) |
 
 ## Test it yourself
 
@@ -142,8 +117,9 @@ adapts freely. Keep their results separate if you run evaluations.
 
 AAC is experimental. The worked examples are illustrative walkthroughs rather
 than benchmark logs, and neither experiment has published measurements yet. The
-automated tests verify `run.py` and the two experiment checkers, and cover trial summaries without calling
-live agents.
+automated tests cover documentation consistency, trial summaries, the manual
+runner and experiment checkers. See [behavioral checks and compatibility](experiments/behavior.md)
+for live evaluation instructions.
 
 ## Relationship to AASE
 
