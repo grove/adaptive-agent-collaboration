@@ -1,10 +1,8 @@
 # Walkthrough: a team that changes course mid-investigation
 
-This walkthrough illustrates how a coding agent can chain together
-[collaboration patterns](../skills/aac-collaborate/references/patterns.md) and
-reorganize mid-task using the
-[aac-collaborate skill](../skills/aac-collaborate/SKILL.md). It is an
-illustrative scenario, not a transcript of a live run.
+This fictional example shows how a lead agent using
+[aac-collaborate](../skills/aac-collaborate/SKILL.md) changes assignments
+when two lines of investigation converge.
 
 Want to run a real coding agent on a related problem? Try the runnable
 [retry experiment](../experiments/retries/README.md). (Its starter code actually
@@ -51,10 +49,9 @@ parent's hunch or each other's notes:
 
 Both theories fit the symptom, and neither is proven yet.
 
-### Step 2: Settle it with one cheap test
+### Step 2: Test both predictions
 
-Rather than letting A and B argue, the primary agent compares their predictions
-and runs the cheapest check that distinguishes them:
+The primary agent runs two checks. Both hypotheses could be true.
 
 1. **Sequential retry after restart:** should fail if A is right.
 2. **Simultaneous retries with the same key:** should fail if B is right.

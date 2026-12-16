@@ -5,7 +5,7 @@ and when to change its approach.** The lead agent stays responsible for the
 result and all required checks. AAC is a portable Markdown skill. It uses
 the tools and permissions your client already provides.
 
-[Try a first task](examples/first-run.md) · [Explore the illustrated guide](USER_GUIDE.md) · [Compare approaches](#test-it-yourself) · [Read the vision](VISION.md)
+[Try a first task](examples/first-run.md) · [Read the user guide](USER_GUIDE.md) · [Compare approaches](#test-it-yourself) · [Read the vision](VISION.md)
 
 ## Try it in 30 seconds
 
@@ -32,12 +32,12 @@ cannot establish activation. [Try two harder tasks and troubleshoot setup](examp
 
 ### Or try it once with a prompt
 
-Give your agent the [skill directory](skills/aac-collaborate) including its
-references, or use this prompt if the agent can read GitHub links.
+Share [SKILL.md](skills/aac-collaborate/SKILL.md) directly or use this prompt
+if the agent can read GitHub links.
 
 ```text
 Read and apply https://github.com/grove/adaptive-agent-collaboration/blob/main/skills/aac-collaborate/SKILL.md
-Use the references beside it as needed. Tell me if you cannot access the skill.
+Tell me if you cannot access the skill.
 My goal is [outcome]. Respect [constraints]. Verify with [checks].
 ```
 
@@ -45,31 +45,21 @@ For repeatable use, choose a reviewed revision. Delegation depends on client
 support and permission. AAC can still guide solo work. A required independent
 review remains outstanding until a qualified reviewer performs it.
 
-## How an AAC agent decides what to do
+## When to bring in another agent
 
-**Set the goal → Choose → Act → Check → Adapt or finish.** For example,
-a lead investigating duplicate orders might start by replaying one request.
-If the failure is clear, fix it and verify. If two explanations survive,
-compare their predictions and run a test that separates them. When the test
-settles the question, finish with the smallest team needed.
+Start solo. Before delegating, name a decision the worker could change or
+a separate piece of work they could finish sooner. If a quick local check
+will settle the question, run it.
 
-The [illustrated guide](USER_GUIDE.md#pick-a-pattern) groups 16 patterns into
-six families. The [worked investigation](examples/composed-investigation.md)
-shows a team changing course. See [practical scenarios](examples/native-subagents.md)
-for contrasting cases.
+For example, if the cart and receipt show different prices, trace the inputs
+first. If both paths share a formatter, give one agent ownership of that
+change. If two diagnoses disagree, test where the values diverge.
+Stop optional work once the result is clear and verify both displays.
 
-### Combining patterns on harder tasks
-
-The [skill](skills/aac-collaborate/SKILL.md) directs the agent to the relevant
-reference as needed. You can start without reading the catalog.
-
-| Question | Reference |
-| --- | --- |
-| What can a worker do and hand back? | [Primitives](skills/aac-collaborate/references/primitives.md) |
-| Which approach fits the task? | [Patterns](skills/aac-collaborate/references/patterns.md) |
-| How can the team combine or switch approaches? | [Composition](skills/aac-collaborate/references/composition.md) |
-| What if progress stalls or resources run low? | [Recovery](skills/aac-collaborate/references/recovery.md) |
-| When should a team reuse a lesson? | [Team learning](skills/aac-collaborate/references/team-learning.md) |
+The [complete skill](skills/aac-collaborate/SKILL.md) fits in one file.
+See the [user guide](USER_GUIDE.md) for the pricing example and the
+[worked investigation](examples/composed-investigation.md) for a team
+that changes assignments mid-task.
 
 ## Test it yourself
 
@@ -85,8 +75,8 @@ teams.
 
 The [retry experiment](experiments/retries/README.md) gives coding agents a
 buggy import service where two symptoms (restarts and overlapping requests) turn
-out to share a single root cause. It compares four setups (**Solo**, **Native**
-default delegation, **Fixed** locked-in investigators, and **AAC**), plus a
+out to share a single root cause. It compares five setups (**Solo**, **Native**
+default delegation, **Fixed** assignments, a **Minimal** prompt, and **AAC**), plus a
 focused test of mid-task reorganization.
 
 ### 2. Manual pilot: missing feed entries

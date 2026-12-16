@@ -3,7 +3,7 @@
 Use [first-run exercises](../examples/first-run.md) for onboarding. Use this
 page when evaluating the skill. Separate three questions.
 
-1. **Availability.** Did the client load the reviewed skill and its references?
+1. **Availability.** Did the client load the reviewed SKILL.md?
 2. **Behavior.** Did the agent make a defensible decision given the evidence?
 3. **Effectiveness.** How did verified outcomes and total effort compare with
    other approaches under matched conditions?
@@ -44,10 +44,9 @@ permitted. Distinguish disabled permissions from an absent capability.
 
 | Capability | Probe | Status | Evidence or limitation |
 | --- | --- | --- | --- |
-| Installation | Find the reviewed files in the chosen scope | Unverified | — |
+| Installation | Find the reviewed skill in the chosen scope | Unverified | — |
 | Explicit invocation | Name the skill and inspect activation | Unverified | — |
 | Automatic discovery | Repeat an applicable task without naming AAC | Unverified | — |
-| Reference loading | Observe access to a relevant procedure | Unverified | — |
 | Native workers | Observe an actual authorized assignment and return | Unverified | — |
 | Independent investigation | Check what each worker received before exchanging reports | Unverified | — |
 | Nested delegation | Confirm supported controls and an authorized nested handoff | Unverified | — |
