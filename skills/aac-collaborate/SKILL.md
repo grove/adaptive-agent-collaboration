@@ -36,6 +36,10 @@ If reports disagree, identify what each predicts and run the smallest test
 that distinguishes them. If you cannot test it, keep the uncertainty visible.
 Agreement alone proves nothing.
 
+Workers can propose a new split. The lead approves changes unless authority
+was explicitly delegated. Try the smallest change and check at the next
+handoff whether it helped. Undo it if the extra coordination adds no value.
+
 If work overlaps, confirm the previous owner has stopped and reconcile
 partial edits before transferring ownership. If findings repeat or review
 backs up, stop adding work and integrate what's ready. End optional work
@@ -50,3 +54,14 @@ Repeat affected checks after changes.
 Report the outcome, evidence and remaining gaps. Mention team decisions only
 when they affected the result. If required independent review is unavailable,
 mark it pending. Self-review cannot satisfy it.
+
+## Optional references
+
+Skip these for routine work. Open only what helps the current decision.
+If unavailable, continue with the steps above.
+
+- [Patterns](references/patterns.md) for competing explanations, design choices or deeper verification.
+- [Handoffs](references/primitives.md) for partial results and active work.
+- [Composition](references/composition.md) for combining approaches or changing owners.
+- [Recovery](references/recovery.md) for stalled progress or tight budgets.
+- [Team learning](references/team-learning.md) for recurring coordination problems and testing a better approach.

@@ -39,8 +39,10 @@ revise them mid-run. Label these runs separately from free-choice trials.
    **only** [TASK.md](TASK.md) and [imports.py](imports.py). Keep this guide,
    `check.py`, and the worked example out of its context. Give **Minimal** only
    the extra instructions in its row, with the same permissions as Native.
-   Load only the standalone SKILL.md for **AAC**. Disable any auto-loaded
-   copy of AAC for the other conditions.
+   For **AAC**, supply the reviewed skill directory including optional
+   references outside the task workspace. Record which references were read
+   when observable. Label any core-only runs separately. Disable automatic
+   loading of AAC in all other conditions.
 3. **Collect the result.** Save one final patch, reproduction, and tests. If a
    run times out or gets stuck, record it as incomplete instead of dropping it.
 4. **Evaluate on a clean copy.** Review the diff first: `check.py` imports and

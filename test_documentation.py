@@ -40,17 +40,22 @@ class DocumentationTests(unittest.TestCase):
                     if anchor:
                         self.assertIn(anchor, {slug(h) for h in headings(read(target))})
 
-    def test_skill_is_standalone(self):
-        # Copying just SKILL.md must preserve all local navigation.
-        for link in re.findall(r"\]\(([^)]+)\)", read(SKILL / "SKILL.md")):
-            self.assertRegex(link, r"^(#|[a-zA-Z]+:)")
+    def test_optional_references_are_reachable(self):
+        core = read(SKILL / "SKILL.md")
+        references = list((SKILL / "references").glob("*.md"))
+        self.assertTrue(references, "Missing optional skill references")
+        for path in references:
+            self.assertIn(f"]({path.relative_to(SKILL).as_posix()})", core)
 
     def test_skill_omits_trial_examples(self):
-        # Avoid giving only AAC the handoff example from the imports task.
-        skill = read(SKILL / "SKILL.md").lower()
-        for hint in ("imports.py", "retried imports", "feed.py", "paginated feed"):
-            with self.subTest(hint=hint):
-                self.assertNotIn(hint, skill)
+        # Check the whole installed package, including optional handoffs.
+        hints = ("imports.py", "retried imports", "feed.py", "paginated feed",
+                 "composed-investigation.md", "experiments/retries", "experiments/pagination")
+        for path in SKILL.rglob("*.md"):
+            text = read(path).lower()
+            for hint in hints:
+                with self.subTest(path=path, hint=hint):
+                    self.assertNotIn(hint, text)
 
     def test_skill_metadata(self):
         skill = read(SKILL / "SKILL.md")

@@ -56,7 +56,17 @@ first. If both paths share a formatter, give one agent ownership of that
 change. If two diagnoses disagree, test where the values diverge.
 Stop optional work once the result is clear and verify both displays.
 
-The [complete skill](skills/aac-collaborate/SKILL.md) fits in one file.
+The [core skill](skills/aac-collaborate/SKILL.md) works on its own. For
+harder tasks, workers can propose a better split as they uncover dependencies.
+The lead checks whether the change helped and keeps responsibility for delivery.
+
+The optional [pattern guide](skills/aac-collaborate/references/patterns.md)
+covers 16 approaches. Consult [composition](skills/aac-collaborate/references/composition.md)
+when switching approaches, [handoffs](skills/aac-collaborate/references/primitives.md)
+when transferring work, [recovery](skills/aac-collaborate/references/recovery.md)
+when progress stalls, or [team learning](skills/aac-collaborate/references/team-learning.md)
+when deciding whether to reuse a successful change.
+
 See the [user guide](USER_GUIDE.md) for the pricing example and the
 [worked investigation](examples/composed-investigation.md) for a team
 that changes assignments mid-task.
