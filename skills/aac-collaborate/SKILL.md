@@ -32,6 +32,12 @@ arrives, and keep budget in reserve for integration and verification.
 | A candidate has a checkable requirement | Use generator-verifier with a deterministic tool or qualified reviewer. |
 | High-stakes change needing fresh eyes | Give an independent reviewer the requirements, diff, and checks. Keep all required reviews intact. |
 | Feedback points to a fixable defect | Use evaluator-optimizer: fix the defect and re-check the revision. If progress stalls, revisit the root cause before retrying. |
+| Many possible starting points | **Scout and deepen**. Cap initial checks, then deepen the most informative lead. |
+| A strong claim with untested edge cases | **Red teaming for correctness**. Ask a reviewer to construct a counterexample to a specific requirement. |
+| Two components disagree about an interface | **Contract negotiation**. Settle the shared behavior with examples before splitting implementation. |
+| Findings keep getting lost or duplicated | **Blackboard collaboration**. Share sourced observations and open questions in an authorized workspace. |
+| Two implementations should behave alike | **Independent implementation and differential testing**. Compare independent results on shared inputs and resolve mismatches against the specification. |
+| Several explanations remain plausible over time | **Adaptive hypothesis portfolio**. Track competing predictions and redirect effort as observations change. |
 
 Before using an advanced pattern, read its section in
 [patterns.md](references/patterns.md). Use
