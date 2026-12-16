@@ -1,28 +1,63 @@
 # Adaptive Agent Collaboration
 
 When is a second agent worth calling? AAC explores that question through
-small, repeatable software engineering tasks. The first experiment asks
-whether a second investigation or a round of criticism helps diagnose a
-pagination bug.
+practical collaboration patterns and small, repeatable experiments. Its primary
+use is inside a coding agent that can delegate to native sub-agents. The parent
+agent chooses whether another reasoning context is useful, coordinates bounded
+assignments, and remains responsible for the result.
 
-This is an early experiment. There are no comparative agent results yet.
+AAC is an early experiment. Native skill discovery and behavior have not yet
+been validated in particular clients. There are no comparative agent results
+yet.
 
-## Try a session
+## Use AAC in a coding agent
 
-Use Python 3.11+ from the repository root. No packages or API keys are needed.
+Start with the portable [aac-collaborate skill](skills/aac-collaborate/SKILL.md).
+Give your coding agent access to a reviewed revision of the skill using its
+supported skill mechanism, or ask it to read the file directly for one task.
+When adopting it for repeated work, check that a fresh ordinary session
+actually discovers and applies it.
+No AAC runtime, API key or permanent team is needed.
+
+For a one-off trial, give the agent this instruction alongside a normal task:
+
+> Read the aac-collaborate skill at the reviewed AAC revision. Follow this
+> project's existing instructions and permissions. Use native sub-agents if
+> they are available, authorized and useful to the task. Preserve the
+> objective and required checks. Report the result, evidence and any
+> consequential collaboration choice.
+
+The skill also supports direct execution. It cannot grant delegation
+permission, create separate sandboxes, change model settings or enforce budgets.
+Use the controls actually exposed by your client. See the
+[native sub-agent examples](examples/native-subagents.md) for a practical
+investigation and contrasting cases to check before relying on the skill.
+
+## Choose how to collaborate
+
+| Situation | Approach |
+| --- | --- |
+| Routine, easily checked work | Direct execution |
+| Independent work with clear boundaries | Parallel delegation |
+| Unresolved technical uncertainty | Independent investigation |
+| Competing explanations with consequential differences | Reciprocal challenge and a discriminating test |
+| A consequential claim needs independent assessment | Independent review |
+| Uncertainty resolved or integration becomes the bottleneck | Reduce delegation and finish |
+
+## Run a controlled comparison
+
+The [pagination pilot](experiments/pagination/README.md) is a separate teaching
+and evaluation exercise. Its runner coordinates manual handoffs across
+different sessions or people. It is useful even if the client does not support
+native sub-agents. Use Python 3.11+ from the repository root:
 
 ```sh
 python3 -B -m unittest -v
 python3 -B run.py adaptive
 ```
 
-The runner prints assignments. You relay them to people or coding agents in
-separate sessions and paste their reports back. It controls who sees which
-report and when. You supply the sessions, isolated working copies and budget.
-See the [experiment guide](experiments/pagination/README.md) before sharing
-any files with participants.
-
-## Choose how to collaborate
+The operator supplies isolated working copies, worker sessions and a budget.
+The runner executes a fixed protocol for each strategy:
 
 | Strategy | Who works on the problem | Question |
 | --- | --- | --- |
@@ -31,11 +66,9 @@ any files with participants.
 | `challenge` | A and B also examine each other's original proposals once. | Does criticism reveal a missed case? |
 | `adaptive` | The owner reads A's report and stops or requests B and a challenge round. | Can we reserve collaboration for unresolved questions? |
 
-For example, two investigators might disagree about whether missing records
-require concurrent writes. Replaying the failure on a fixed input can settle
-that question more cheaply than another round of discussion. Once the issue
-is understood, a single worker can finish the correction. Agreement still
-leaves the patch to be checked.
+The native skill can select or change patterns more freely. Results from
+the fixed manual protocol do not establish the skill's effectiveness.
+Keep the conditions separate if evaluating them.
 
 ## Relationship to AASE
 
