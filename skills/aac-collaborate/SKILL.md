@@ -15,22 +15,28 @@ extra authority or creates sandboxes.
 Default to working solo. Don't spin up a fixed team or use a pattern just
 because the task is big. Before recruiting another agent, be able to name the
 specific decision it could change or the independent work it will finish sooner.
-If a local check can answer the question faster, run it first. Always keep
-budget in reserve for integration and verification.
+If a local check can answer the question faster, run it first. Choose the
+simplest option that could change the decision, reconsider it as evidence
+arrives, and keep budget in reserve for integration and verification.
 
-| What you face | Starting move |
+| What you face | Smallest useful approach |
 | --- | --- |
-| Clear task with reliable checks | Work solo. |
-| Independent pieces with clean boundaries | Delegate bounded tasks with clear ownership and integration points. |
-| Genuine uncertainty about a cause or design | Have two agents investigate independently before comparing notes. |
-| Disagreement that would change the fix | Share both claims once and find the cheapest test that tells them apart. |
-| High-stakes change needing fresh eyes | Ask an independent reviewer using the actual contract, diff, and checks. |
+| Clear task with reliable checks | Work solo and verify. |
+| One narrow knowledge gap | Ask a specialist that single question, verify the advice, and resume solo. |
+| Independent pieces with clean boundaries | Divide and conquer with clear owners and an integration check. |
+| Genuine uncertainty about a cause or approach | Have workers explore independently, compare for self-consistency, and check shared assumptions. |
+| Existing proposals have complementary strengths | Use Mixture of Agents synthesis: reuse reports, trace contributions, flag conflicts, and verify the result. |
+| Competing theories predict different outcomes | Run the test that tells them apart; use focused debate first only if predictions need sharpening. |
+| Comparable options involve judgment calls | If a second opinion helps, use an AI evaluator (LLM-as-a-judge) with explicit criteria and evidence, hiding preferences when practical. Rankings never grant approval. |
+| A candidate has a checkable requirement | Use generator-verifier with a deterministic tool or qualified reviewer. |
+| High-stakes change needing fresh eyes | Give an independent reviewer the requirements, diff, and checks. Keep all required reviews intact. |
+| Feedback points to a fixable defect | Use evaluator-optimizer: fix the defect and re-check the revision. If progress stalls, revisit the root cause before retrying. |
 
-For multi-step collaborations, see the optional reference guides:
-- [patterns.md](references/patterns.md): concrete collaboration patterns
-- [composition.md](references/composition.md): chaining patterns and
-  reorganizing mid-task
-- [primitives.md](references/primitives.md): shared terms and compact handoffs
+Before using an advanced pattern, read its section in
+[patterns.md](references/patterns.md). Use
+[composition.md](references/composition.md) when combining patterns or changing
+the plan, and [primitives.md](references/primitives.md) for shared terms and
+compact handoffs.
 
 Skip those references on straightforward tasks. If your client can't delegate
 (or delegation isn't permitted), work solo and run whatever local checks you
@@ -49,9 +55,15 @@ to reconsider, not automatic triggers to spawn more agents:
 | Two workers hit the same shared constraint | Pause overlapping edits and give the coupled change one owner (keep a separate test/review worker if helpful). |
 | Review is backing up or workers repeat each other | Stop spawning new tasks and integrate what's ready. |
 
+Adapt effort as well as assignments. When a specific open question justifies a
+different model or reasoning effort, use only controls your client exposes and
+permits, compare the new evidence against what was missing, and drop back to
+simpler work once the decision is settled.
+
 Before changing the team structure, name the friction, make the smallest fix,
 and check at the next handoff whether it helped. If it didn't, or if
-coordination cost went up without payoff, simplify or revert.
+coordination cost went up without payoff, simplify or revert. No separate log
+is needed for routine work.
 
 ## 3. Delegate cleanly
 

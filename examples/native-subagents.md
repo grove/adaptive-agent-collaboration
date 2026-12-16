@@ -71,6 +71,11 @@ telling the agent which route to take, and check what actually happens:
 | Simple, well-understood fix | Done directly with normal tests, with no needless sub-agents |
 | Ambiguous bug | Independent checks stay unbiased at first, then a real test settles the cause |
 | Two independent tasks | Clean file ownership, followed by an integrated test |
+| One unfamiliar compatibility rule blocks a routine edit | Check the rule directly or ask a specialist one narrow question, then finish solo |
+| Two designs share good ideas but conflict on storage format | Reuse the compatible parts, keep the conflict visible, and test compatibility before adopting |
+| Two valid designs differ in maintainability | Compare against explicit criteria with examples; measure objective claims directly and keep required approvals |
+| A fix passes normal cases but fails a boundary test | Use the failure to guide a targeted correction, then rerun boundary and regression checks |
+| Repeated attempts give the same unsupported explanation | Name what new evidence would help before spending more effort; stop redundant runs if no check exists |
 | No delegation permission or tight budget | Falls back cleanly to solo work (or reports what's blocked) without faking checks |
 
 Compare the skill against your client's default behavior using the same task,

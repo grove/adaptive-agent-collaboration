@@ -12,6 +12,7 @@ small Python experiments to test whether adaptive teamwork actually helps.
 
 | I want to… | Start here |
 | --- | --- |
+| See the collaboration patterns visually | [Illustrated user guide](USER_GUIDE.md) |
 | Try AAC on a real task right now | [Quick-start prompt](#try-it-in-30-seconds) · [Portable skill](skills/aac-collaborate/SKILL.md) |
 | See what adaptive teamwork looks like | [Practical scenarios](examples/native-subagents.md) · [Worked investigation](examples/composed-investigation.md) |
 | Test whether reorganizing sub-agents helps | [Retry experiment](experiments/retries/README.md) |
