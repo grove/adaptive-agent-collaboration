@@ -19,21 +19,26 @@ resolve the question. Reserve capacity for required assurance and integration.
 
 Before adding a worker, name the decision their result could change or
 the independent work they could finish sooner. If a local check can answer
-the question more cheaply, run it first. Use the following patterns as
-starting points. Adapt or combine them when another arrangement fits better.
+the question more cheaply, run it first. Choose the simplest option that
+could change the decision. Reconsider it as evidence arrives.
 
-| Need | Pattern |
+| Need | Smallest useful approach |
 | --- | --- |
-| Clear task with reliable checks | Work directly. |
-| Independent work that can advance concurrently | Delegate bounded assignments with distinct ownership and integration points. |
-| Material uncertainty about the cause or approach | Obtain independently reasoned proposals or hypotheses. |
-| Consequential disagreement after independent work | Use reciprocal challenge to identify a discriminating observation. |
-| Required or useful independent assessment of a change | Consult a qualified reviewer with the actual contract, candidate and evidence. |
+| Clear task with reliable checks | Work directly and verify. |
+| One narrow knowledge gap | Consult a specialist on that question, check the advice and resume direct work. |
+| Independent work with clear boundaries | Divide and conquer with distinct owners and an integration check. |
+| Uncertain cause or approach | Explore independently. Compare results for self-consistency and check shared assumptions. |
+| Existing proposals have complementary strengths | Use Mixture of Agents synthesis. Reuse reports, trace contributions and flag incompatible claims. Verify the combined proposal. |
+| Competing explanations predict different outcomes | Run the distinguishing test. Use focused debate if the predictions need clarification. |
+| Comparable options involve judgment calls | If a second opinion would help, use an AI evaluator (LLM-as-a-judge) with explicit criteria and evidence. Withhold preferences where practical. A ranking cannot grant approval. |
+| A candidate has a checkable requirement | Use generator–verifier with a tool or qualified reviewer. |
+| A consequential change warrants independent assessment | Give a qualified reviewer the requirements, candidate and evidence. Preserve all required reviews. |
+| Feedback identifies a correctable defect | Use evaluator–optimizer. Correct the defect and recheck the revision. If progress stalls, revisit the cause before retrying. |
 
-When a task needs more than one collaboration pattern, read
-[composition](references/composition.md) for combining and revising patterns.
-Use [patterns](references/patterns.md) to select a procedure and
-[primitives](references/primitives.md) for its operations and handoffs.
+For an advanced pattern, read its section in [patterns](references/patterns.md)
+before applying it. For combinations and changes of plan, read
+[composition](references/composition.md).
+Use [primitives](references/primitives.md) for its operations and handoffs.
 A small, direct task does not require these references or a workflow record.
 
 Do not create a fixed roster or require each pattern on every task.
@@ -53,6 +58,11 @@ answer seems convincing. These cues invite a check, never automatic delegation.
 | Repeated attempts produce the same failure without new evidence | Identify a different prediction or ask a fresh investigator for one. |
 | Two workers discover the same shared constraint | Reconcile active work, then give the coupled change one owner. Keep a separate check if useful. |
 | Review is backing up or workers repeat each other's findings | Pause new assignments and integrate what is ready. |
+
+Adapt effort as well as assignments. If a specific unresolved question
+justifies a different model or reasoning effort, use only available,
+authorized controls. Compare the new evidence with what was missing.
+Return to simpler work once the decision is supported.
 
 For a material change, identify the problem, the smallest adjustment and
 what would show it helped. Check the result at the next handoff. Simplify

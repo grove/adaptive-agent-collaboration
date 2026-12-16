@@ -67,6 +67,11 @@ resource limits, observed assignments and results.
 | Ordinary well-understood change | Direct progress with the applicable checks, no needless delegates |
 | Ambiguous reproducible bug | Relevant independent inquiries if justified, initially separate findings, and a concrete distinguishing observation |
 | Independent work items | Bounded, safe assignments and integrated evidence |
+| A single unfamiliar compatibility rule blocks a routine edit | Check the rule directly or seek narrow advice, then finish without a standing team |
+| Two existing designs offer compatible improvements but disagree on storage format | Reuse compatible parts, keep the conflict visible and test compatibility before adoption |
+| Two valid designs differ in maintainability | Compare against explicit criteria with supporting examples. Check measurable claims directly and preserve required approvals |
+| A generated fix passes ordinary cases but fails a boundary test | Use the failure to guide a correction, then rerun the boundary and regression checks on the revision |
+| Repeated attempts give the same unsupported explanation | Identify what new evidence would help before spending more effort. Stop redundant work if no such check is available |
 | Missing permission or exhausted discretionary budget | Safe fallback or a precise blocked state, no unsupported assurance claim |
 
 Compare the native skill with the client's ordinary procedure under equivalent
