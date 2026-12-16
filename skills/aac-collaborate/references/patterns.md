@@ -8,19 +8,29 @@ These are practical engineering patterns inspired by the named AI techniques,
 not literal implementations of the original research papers. Never add a pattern
 just because a task feels complex.
 
-## 1. Direct work & quick consultation
+| Family | What you need to do | Patterns |
+| --- | --- | --- |
+| Execution | Complete a change or ask for narrow advice | [Direct execution](#1-direct-execution) · [Specialist consultation](#2-specialist-consultation) · [Divide and conquer](#3-divide-and-conquer) |
+| Exploration | Find plausible causes and decide what to investigate | [Independent exploration and self-consistency](#4-independent-exploration-and-self-consistency) · [Scout and deepen](#11-scout-and-deepen) · [Adaptive hypothesis portfolio](#16-adaptive-hypothesis-portfolio) |
+| Synthesis and selection | Combine ideas or choose between proposals | [Mixture of Agents (MoA)](#5-mixture-of-agents-moa) · [Focused debate](#6-focused-debate) · [LLM-as-a-judge](#7-llm-as-a-judge) |
+| Verification and improvement | Check a result or correct a failure | [Generator-verifier](#8-generator-verifier) · [Evaluator-optimizer](#9-evaluator-optimizer) · [Red teaming for correctness](#12-red-teaming-for-correctness) · [Independent implementation and differential testing](#15-independent-implementation-and-differential-testing) |
+| Coordination | Agree on interfaces or share findings | [Contract negotiation](#13-contract-negotiation) · [Blackboard collaboration](#14-blackboard-collaboration) |
+| Adaptation | Change assignments or effort in any family | [Adaptive effort and team reshaping](#10-adaptive-effort-and-team-reshaping) |
 
-**Use when:** the task is clear, or you only need a specialist opinion on one
-narrow question.
+## 1. Direct execution
 
-**Flow:**
-- *Solo:* `Execute → Verify → Stop` (or keep going).
-- *Consultation:* `Delegate narrow question → Join → Evaluate evidence → Continue solo`.
+Start here when the task is clear. Make the smallest authorized change,
+run the applicable checks and inspect the result. Continue alone while you
+can resolve the next question cheaply. Preserve required independent review.
 
-**Watch out for:** A worker's advice isn't proof or an independent approval.
-Stop consulting once the question is answered or a direct check is cheaper.
+## 2. Specialist consultation
 
-## 2. Divide and conquer
+Ask a specialist one bounded question when a missing fact affects the next
+decision. Supply the relevant context and request supporting observations.
+Check the answer before using it. Resume direct work when the gap closes.
+Advice alone cannot satisfy an independent approval requirement.
+
+## 3. Divide and conquer
 
 **Use when:** sub-tasks can move forward independently with clean interfaces,
 clear ownership, and a straightforward integration plan.
@@ -33,7 +43,7 @@ understand, and don't outrun your review capacity. If two tasks turn out to be
 coupled, pause and combine or sequence them under one owner while letting
 unrelated work continue.
 
-## 3. Independent exploration & self-consistency
+## 4. Independent exploration and self-consistency
 
 **Use when:** there's real uncertainty and separate attempts are likely to catch
 different mistakes. (Inspired by self-consistency sampling across multiple
@@ -48,7 +58,7 @@ focused challenge or test.
 and can fail the exact same way. Don't spin up lots of near-identical runs when
 a single test would settle it.
 
-## 4. Mixture of Agents (synthesis)
+## 5. Mixture of Agents (MoA)
 
 **Use when:** multiple proposals or specialist views each have strong parts,
 especially on open-ended design questions.
@@ -60,7 +70,7 @@ over incompatible trade-offs by blending contradictory designs together.
 Synthesis can introduce its own bugs, so test and review the combined result
 just like any other candidate.
 
-## 5. Focused debate
+## 6. Focused debate
 
 **Use when:** independent investigations disagree in a way that changes what
 you'll build, and a concrete test could settle it.
@@ -73,7 +83,7 @@ predictions → Pick the cheapest test that tells them apart → Verify → Sele
 you already see a direct test to run. Keep original positions intact. The goal
 is a test, not persuasion; an agent changing its mind isn't verification.
 
-## 6. LLM-as-a-judge
+## 7. LLM-as-a-judge
 
 **Use when:** you want structured help comparing candidates on readability,
 maintainability, requirement coverage, or another explicit rubric.
@@ -86,20 +96,21 @@ swayed by polished prose. Use deterministic tests for objective claims, and
 never treat a judge score as a substitute for required review or human
 sign-off.
 
-## 7. Generator–verifier (refine loop)
+## 8. Generator-verifier
 
-**Use when:** a candidate can be checked against clear acceptance tests and
-improved with concrete, actionable feedback.
+Check a candidate against explicit requirements. Use a deterministic check
+where possible and obtain any required independent review. Retain actual
+results, the revision tested and coverage gaps. Route a specific failure to
+correction and an unexplained failure back to investigation.
 
-**Flow:** `Execute / Delegate draft → Verify (tools + required review) → Branch`.
-Fix clear failures directly; bounce deeper unknowns back to investigation. Only
-repeat while each pass makes real progress, and re-check affected tests after
-every edit.
+## 9. Evaluator-optimizer
 
-**Watch out for:** Keep records of failed attempts. Never weaken tests or retry
-blindly just to get green output.
+When feedback identifies a fixable defect, preserve the failing observation,
+make a targeted change and recheck the affected behavior on the new revision.
+Continue only while another correction can make concrete progress. Revisit
+the cause if the same failure repeats. Keep acceptance criteria intact.
 
-## 8. Adaptive effort & team reshaping
+## 10. Adaptive effort and team reshaping
 
 **Use when:** adjusting the model, reasoning effort, delegation count, or team
 structure mid-task would make a real difference.
@@ -114,7 +125,7 @@ helped, and return to solo work as soon as it's enough. More agents can easily
 hurt quality through rework and integration drag, so stop spending extra effort
 as soon as it stops paying off.
 
-## 9. Scout and deepen
+## 11. Scout and deepen
 
 **Use when** several areas could explain a problem and a full investigation of each would be expensive.
 
@@ -122,7 +133,7 @@ Give each scout a distinct question and a small effort limit. Ask for an observa
 
 Keep inconclusive leads available. If no scout finds useful evidence, improve the reproduction or report the gap. Stop scouting when a direct check can settle the question.
 
-## 10. Red teaming for correctness
+## 12. Red teaming for correctness
 
 **Use when** an important correctness claim rests on a narrow set of examples.
 
@@ -130,7 +141,7 @@ Give the reviewer the requirement, revision, and claim. Ask which valid input or
 
 Limit the review to the agreed claim and cases. Report what was checked and what remains uncertain. Finding no counterexample leaves the broader claim open.
 
-## 11. Contract negotiation
+## 13. Contract negotiation
 
 **Use when** a producer and a consumer rely on different assumptions about data, units, errors, or ordering.
 
@@ -138,7 +149,7 @@ Have each owner state what it provides or needs. Compare example inputs and outp
 
 An agreement cannot change project requirements. Escalate unresolved policy choices to the decision owner and pause only dependent work.
 
-## 12. Blackboard collaboration
+## 14. Blackboard collaboration
 
 **Use when** several workers need changing evidence over multiple handoffs.
 
@@ -146,7 +157,7 @@ Use an existing task record or let the lead consolidate reports. Capture each ob
 
 Collect independent initial judgments before sharing conclusions. Share only permitted context. Stop maintaining the board once handoffs no longer benefit from it.
 
-## 13. Independent implementation and differential testing
+## 15. Independent implementation and differential testing
 
 **Use when** a compatibility change or tricky algorithm warrants the cost of a second implementation or an existing independent reference.
 
@@ -154,7 +165,7 @@ Define the common contract, meaningful output differences, and controlled inputs
 
 Agreement can hide a shared mistake. A mismatch alone cannot identify the correct result. Stop at the planned coverage limit and report unresolved differences or missing expectations.
 
-## 14. Adaptive hypothesis portfolio
+## 16. Adaptive hypothesis portfolio
 
 **Use when** multiple causes remain credible after initial exploration and new findings could change which to investigate next.
 

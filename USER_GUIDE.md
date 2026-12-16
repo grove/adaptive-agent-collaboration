@@ -15,28 +15,24 @@ responsible for the final result and all project checks.
 *(The online-shop examples below are illustrative walkthroughs, not live
 benchmarks. AAC is experimental.)*
 
+**Set the goal → Choose → Act → Check → Adapt or finish.** A failed check
+can send you back to investigate. A clear result can end the task after
+required reviews. See the [first run](examples/first-run.md) for a short
+example you can try before reading the catalog.
+
 ## Pick a pattern
 
-Start solo. Reach for a pattern only when the task genuinely calls for it:
+Start solo. Choose the family that fits your next decision. Follow the links
+for illustrated examples. Adaptation applies across all five other families.
 
-| What the task needs | Pattern |
-| --- | --- |
-| A straightforward, easily checked change | [1. Direct execution](#1-direct-execution) |
-| An answer to one narrow question | [2. Specialist consultation](#2-specialist-consultation) |
-| Several independent pieces of work | [3. Divide and conquer](#3-divide-and-conquer) |
-| Different theories or candidate approaches | [4. Independent exploration & self-consistency](#4-independent-exploration-and-self-consistency) |
-| Strong ideas spread across several proposals | [5. Mixture of Agents (MoA)](#5-mixture-of-agents-moa) |
-| A test to settle competing explanations | [6. Focused debate](#6-focused-debate) |
-| Comparing trade-offs tests can't score alone | [7. LLM-as-a-judge](#7-llm-as-a-judge) |
-| Checking that a solution meets requirements | [8. Generator-verifier](#8-generator-verifier) |
-| Fixing specific issues from feedback | [9. Evaluator-optimizer](#9-evaluator-optimizer) |
-| Changing effort, models, or team shape mid-task | [10. Adaptive effort & team reshaping](#10-adaptive-effort-and-team-reshaping) |
-| Many possible starting points | [11. Scout and deepen](#11-scout-and-deepen) |
-| A strong claim with untested edge cases | [12. Red teaming for correctness](#12-red-teaming-for-correctness) |
-| Two components disagree about an interface | [13. Contract negotiation](#13-contract-negotiation) |
-| Findings keep getting lost or duplicated | [14. Blackboard collaboration](#14-blackboard-collaboration) |
-| Two implementations should behave alike | [15. Independent implementation and differential testing](#15-independent-implementation-and-differential-testing) |
-| Several explanations remain plausible over time | [16. Adaptive hypothesis portfolio](#16-adaptive-hypothesis-portfolio) |
+| Family | What you need to do | Patterns |
+| --- | --- | --- |
+| Execution | Complete a change or ask for narrow advice | [Direct execution](#1-direct-execution) · [Specialist consultation](#2-specialist-consultation) · [Divide and conquer](#3-divide-and-conquer) |
+| Exploration | Find plausible causes and decide what to investigate | [Independent exploration and self-consistency](#4-independent-exploration-and-self-consistency) · [Scout and deepen](#11-scout-and-deepen) · [Adaptive hypothesis portfolio](#16-adaptive-hypothesis-portfolio) |
+| Synthesis and selection | Combine ideas or choose between proposals | [Mixture of Agents (MoA)](#5-mixture-of-agents-moa) · [Focused debate](#6-focused-debate) · [LLM-as-a-judge](#7-llm-as-a-judge) |
+| Verification and improvement | Check a result or correct a failure | [Generator-verifier](#8-generator-verifier) · [Evaluator-optimizer](#9-evaluator-optimizer) · [Red teaming for correctness](#12-red-teaming-for-correctness) · [Independent implementation and differential testing](#15-independent-implementation-and-differential-testing) |
+| Coordination | Agree on interfaces or share findings | [Contract negotiation](#13-contract-negotiation) · [Blackboard collaboration](#14-blackboard-collaboration) |
+| Adaptation | Change assignments or effort in any family | [Adaptive effort and team reshaping](#10-adaptive-effort-and-team-reshaping) |
 
 ## Meet the patterns
 
@@ -447,41 +443,11 @@ See [composition.md](skills/aac-collaborate/references/composition.md) and the
 
 ## Try AAC on your own task
 
-1. Install the [AAC skill](skills/aac-collaborate/SKILL.md) into your coding
-   agent:
+Follow the [quick start](README.md#try-it-in-30-seconds) and
+[first-run exercises](examples/first-run.md). Give the agent your goal,
+constraints and checks. Let it choose how to collaborate.
 
-   ```sh
-   npx skills@latest add grove/adaptive-agent-collaboration
-   ```
-
-   *(Add `-g` for a global install, or skip installing and use the URL prompt
-   below for a one-off task.)*
-2. Invoke it with `/aac-collaborate <your task>`, mention `aac-collaborate` by
-   name in your prompt, or describe a complex task and let your client load it
-   automatically (check in a fresh session that auto-loading actually fires).
-3. State the goal, requirements, and any budget or permission limits without
-   prescribing a collaboration pattern. Let the agent adapt as evidence arrives.
-
-To try AAC once without installing the skill, copy and adapt this prompt:
-
-```text
-Read and apply the AAC collaboration skill at
-https://github.com/grove/adaptive-agent-collaboration/blob/main/skills/aac-collaborate/SKILL.md
-
-Choose collaboration patterns based on what the task actually needs.
-Keep independent investigations separate at first, settle disagreements
-with tests, and simplify once the path is clear.
-
-Task: Diagnose and fix the intermittent checkout failure.
-Requirements: Keep existing behavior intact, reproduce the failure where
-feasible, and run the regression suite. Report the result, supporting
-evidence, and any notable collaboration choices.
-```
-
-Swap in your own task and requirements. A straightforward change should need
-only one agent.
-
-## Signs that collaboration is working well
+## Signs/ that collaboration is working well
 
 | Sign | What to look for |
 | --- | --- |

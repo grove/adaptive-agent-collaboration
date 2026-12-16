@@ -12,6 +12,12 @@ work, or an independent check makes all the difference. The goal is simple:
 better, more reliable outcomes for the same budget, or the same verified outcome
 with less wasted effort.
 
+The [portable skill](skills/aac-collaborate/SKILL.md) puts this idea into a
+decision cycle. **Set the goal → Choose → Act → Check → Adapt or finish.**
+The research question is whether revisiting these choices improves verified
+outcomes at comparable cost. The [evaluation plan](experiments/behavior.md)
+separates client support, observed behavior and comparative results.
+
 ## Why fixed workflows fall short
 
 Software engineering swings back and forth between straightforward execution
