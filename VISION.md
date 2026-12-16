@@ -1,173 +1,118 @@
-# Vision: adaptive collaboration between AI agents
+# Vision
 
-AI agents should be able to organize and reorganize their own collaboration
-as they work on a problem. Adaptive Agent Collaboration (AAC) explores how to
-make that possible in everyday work, beginning with coding agents and software
-engineering. People establish the objective, constraints and authority;
-agents should be able to adapt how they pursue that objective together as
-they discover what the work requires.
+AI agents shouldn't be stuck choosing between working completely alone or
+following a rigid, human-designed org chart. People should set the goal,
+constraints, and boundaries; agents should figure out how to organize and
+reorganize their own teamwork as they learn what the problem actually needs.
 
-The ambition is to make moderately complex problems easier to solve reliably
-and economically by organizing available intelligence more effectively.
-Sometimes the best organization is a single capable agent with good tools.
-Sometimes additional reasoning contexts, complementary expertise, parallel
-work or independent verification can make a substantial difference. Success
-would mean achieving more useful outcomes within the same resource limits,
-or achieving equivalent independently accepted outcomes with less total effort.
+Adaptive Agent Collaboration (AAC) explores how to make that practical in
+everyday engineering, starting with coding agents. Sometimes the best team is
+one capable agent with good tools. Sometimes a second perspective, parallel
+work, or an independent check makes all the difference. The goal is simple:
+better, more reliable outcomes for the same budget, or the same verified outcome
+with less wasted effort.
 
-## Why AAC exists
+## Why fixed workflows fall short
 
-Software engineering often alternates between straightforward execution and
-uncertain decisions. An agent may understand most of a feature but encounter
-an ambiguous design choice, a difficult failure or an interaction between
-components. The additional capability needed might be a second explanation,
-an independent check, domain expertise or simply another worker on a genuinely
-independent task.
+Software engineering swings back and forth between straightforward execution
+and genuine uncertainty. An agent might cruise through most of a feature, then
+hit a subtle race condition, an ambiguous design trade-off, or an unexpected
+interaction between two modules.
 
-A fixed team and workflow may fit some of these situations while wasting
-effort in others. AAC asks how agents can choose, evaluate and adapt their
-collaboration as the work changes. It also asks when collaboration should end.
+A fixed multi-agent pipeline treats every task the same: it burns tokens on
+routine changes and gets in the way when two supposedly separate sub-tasks turn
+out to be tangled. AAC treats team structure as a live decision that changes
+with the evidence, including knowing when to stop collaborating and finish solo.
 
-## The experience we want
+## What the experience should feel like
 
-A person gives a coding agent an ordinary task, such as finding and fixing
-an intermittent transaction failure. The agent uses the project’s existing
-instructions, tools and verification practices. It starts with the simplest
-adequate approach and identifies whether another reasoning context could
-resolve a material uncertainty or advance independent work.
+Imagine handing a coding agent an ordinary task, like tracking down an
+intermittent transaction bug. You don't pick a team roster, wire up handoffs,
+or micromanage every turn.
 
-When justified and authorized, the agent recruits temporary specialists or
-general-purpose delegates, assigns bounded questions and gathers their findings.
-An investigator might discover that two assignments depend on the same
-transaction invariant and propose combining them under one owner. Another
-might identify an independent reproduction that could run while work
-continues. The agents can use these observations to change their division of
-work, rather than waiting for a human to redesign the team.
+1. **Start simple.** The agent inspects the code using your repo's normal tools
+   and checks. If the cause is obvious, it fixes it and moves on.
+2. **Bring in help when stuck.** When two plausible theories remain, the agent
+   spins up temporary investigators with clean, unbiased context and focused
+   questions.
+3. **Adapt when the picture changes.** If a worker discovers that two
+   assignments touch the same transaction invariant, it says so and proposes
+   merging them under one owner while another worker writes an independent
+   reproduction. The team reshapes itself without waiting for a human to redraw
+   the diagram.
+4. **Test instead of arguing.** When two agents disagree, they look for the
+   cheapest test that settles it.
+5. **Simplify and deliver.** Once the root cause is clear, the extra agents
+   stand down. The primary agent implements the fix, runs the required checks
+   and review, and reports the result along with real evidence and any open
+   questions.
 
-If explanations disagree, the agents seek an observation capable of
-distinguishing them. Once the uncertainty is resolved, they can simplify the
-team, implement the correction and obtain the assurance the project requires.
+## Beyond top-down orchestration
 
-The person receives a useful result, its evidence and any material remaining
-uncertainty. They should not have to specify an agent roster, initiate every
-handoff or repeatedly manage routine technical decisions.
+The ambition here goes past a central orchestrator picking patterns from a
+menu. Workers often spot trouble before the lead agent does: hidden coupling,
+duplicate effort, missing expertise, or review bottlenecks.
 
-## Agents adapting their own collaboration
+AAC explores **bounded self-organization**:
+- Workers can flag friction and propose a better split of work, different
+  handoffs, or simpler coordination.
+- Today, with parent-controlled sub-agents, the primary agent receives those
+  proposals and makes the approved changes.
+- Where clients support delegated authority and safe ownership boundaries,
+  workers may eventually carry out routine reorganizations directly.
 
-The ambition goes beyond an orchestrator following a predefined sequence or
-selecting from a catalog of patterns. Agents should be able to recognize when
-the way they are working together has become a constraint, propose a better
-organization and change it within their authority.
+One rule never bends: reorganizing a team never creates new permissions,
+expands the budget, weakens acceptance criteria, or lets an agent skip required
+review.
 
-The ability to initiate organizational changes should not belong exclusively
-to a central coordinator. Workers may encounter dependencies, missing expertise,
-redundant investigation or integration conflicts before the outcome owner
-does. AAC explores how they can surface ready work, suggest
-different assignments, request help or propose changes to communication and
-coordination. With appropriate delegated authority and enforceable ownership,
-workers could also carry out some of those changes themselves. This is
-bounded self-organization: adaptation of the organization serving an agreed
-outcome, with an accountable owner and intact acceptance and assurance.
+## Core principles
 
-The arrangement need not remain central, decentralized, parallel or
-sequential throughout a task. An owner-led investigation might split into
-independent inquiries, use a short peer challenge to resolve disagreement,
-combine coupled work, and return to single-agent execution. Who participates,
-what they own, which decisions they can make, and how they exchange findings
-are all potential subjects of adaptation. Agents might also devise a better
-way to exchange intermediate findings or resolve a new coordination problem
-that the original plan did not anticipate. They can propose and test such
-changes, observe their effects, and keep, revise or reverse them. The value of
-a change depends on the evidence and its total cost.
+- **Start solo.** Add another agent only when its expected value beats the cost
+  of coordinating it.
+- **Protect independent thinking.** Let investigators form their own theories
+  before showing them a preferred answer or a peer's conclusions.
+- **Settle disagreements with evidence.** Agreement isn't proof; find the test
+  or observation that distinguishes competing claims.
+- **Reshape the team around the work.** Combine coupled tasks under one owner,
+  and throttle parallelism when integration or review becomes the bottleneck.
+- **Know when to stop.** End discretionary collaboration once the uncertainty
+  is gone, and keep budget for verification.
+- **Keep what actually works.** Turn recurring wins into lightweight project
+  practices; drop what doesn't pay for itself.
 
-Native sub-agents coordinated by a parent are the starting point. Where they
-cannot communicate directly or change assignments themselves, the parent can
-relay proposals and coordinate authorized changes. More delegated or peer
-coordination is an experimental direction where the client supports it and
-the need is established. Respect actual context, isolation and resource
-controls. An agent cannot create authority, enlarge its budget, bypass a
-required review or take over contested work by proposing a new organization.
+These ideas draw loosely from mixture of agents, multi-agent debate,
+self-consistency, LLM-as-a-judge, and adaptive test-time compute. AAC borrows
+the practical intuition behind them rather than trying to replicate academic
+algorithms verbatim.
 
-## What makes collaboration adaptive
+## How we'll test it
 
-AAC treats the organization of work as a decision that can be revisited as
-evidence arrives.
+Right now AAC consists of the [portable skill](skills/aac-collaborate/SKILL.md),
+[practical examples](examples/native-subagents.md), a
+[manual pagination pilot](experiments/pagination/README.md), and a
+[native retry experiment](experiments/retries/README.md). That lets us test
+adaptive collaboration in real coding agents without building a new runtime
+first.
 
-- **Recruit selectively.** Choose additional workers, models and tools when
-  their expected contribution justifies the coordination and compute cost.
-- **Preserve useful diversity.** Let independent investigations form their
-  initial explanations before exposing a favored answer. Combine complementary
-  findings and retain consequential dissent.
-- **Resolve uncertainty through evidence.** Use focused challenge to identify
-  discriminating tests or observations. Consensus alone does not establish
-  correctness.
-- **Adapt the structure.** Let workers and the owner identify organizational
-  friction. Revise roles, assignments, dependencies and communication when
-  justified; reduce parallelism when integration or review becomes the
-  constraint.
-- **Return to simplicity.** Stop discretionary collaboration when its expected
-  benefit is exhausted, and reserve the resources needed for required assurance.
-- **Learn from outcomes.** Retain useful collaboration practices, counterexamples
-  and assets when subsequent work shows that they justify their upkeep.
+The central research question is whether agents can spot and fix coordination
+problems that no workflow designer predicted. To find out honestly:
 
-These principles draw inspiration from mixture of agents, multi-agent debate,
-self-consistency, model-based evaluation and adaptive test-time computation.
-AAC explores practical applications of those ideas. It does not require every
-technique to be applied, or claim to implement their original algorithms.
+- Compare fixed splits, parent-led adaptation, and worker-proposed
+  reorganization against a strong **solo baseline** under the same rules,
+  checks, and budget.
+- Track total cost (including the overhead of proposing and switching plans),
+  not just final pass rates.
+- Include easy tasks (where delegating is a mistake), failed runs, and fresh
+  problems never used to tune the skill.
+- Treat "collaboration didn't help here" as a useful finding, not a failure.
+
+We'll add infrastructure or specialist roles only when real experiments prove
+they're worth the upkeep.
 
 ## Relationship to AASE
 
 [Adaptive Agentic Software Engineering (AASE)](https://github.com/grove/adaptive-agentic-software-engineering)
-governs reliable software delivery, including acceptance, authority, recoverable
-work, verification and adaptation. AAC concentrates on how reasoning and work
-are distributed among agents within an authorized objective.
-
-AASE can draw on useful results from AAC without making AAC a dependency.
-AAC can also be used in investigation, analysis and planning outside software
-engineering. The commissioning project retains authority over commitments,
-permissions, budgets, integration and release.
-
-## How we will develop it
-
-The initial building blocks are the
-[portable collaboration skill](skills/aac-collaborate/SKILL.md),
-[practical examples](examples/native-subagents.md), a
-[manual comparison](experiments/pagination/README.md) and a
-[native reorganization experiment](experiments/retries/README.md). These let us
-experiment using existing coding agents, including direct work and native
-sub-agent delegation, without requiring an additional runtime.
-
-The research direction is to learn when independent proposals, reciprocal
-challenge, model diversity, adaptive effort and changes to the organization
-of work improve decisions. Start with an accountable parent agent and bounded
-delegates. Investigate more delegated or decentralized coordination when an
-actual constraint suggests it could help.
-
-A central question is whether agents can discover and resolve organizational
-problems that no workflow designer anticipated. Compare fixed coordination,
-owner-directed adaptation and worker-initiated proposals for reorganization.
-Where supported and authorized, investigate agents carrying out organizational
-changes within standing delegation. Distinguish who detects the problem,
-proposes the change, decides it and executes it. Observe whether the new
-arrangement actually addresses the constraint, and whether the system
-recognizes when to simplify or revert it. A collaboration practice discovered
-in one task can become a candidate for reuse if it proves useful on another.
-Preserve ownership and assurance in every comparison.
-
-Compare against the simplest credible baseline under equivalent acceptance,
-assurance and resource conditions. Measure accepted outcomes, time, cost,
-human technical intervention, rework, missed defects and maintenance burden.
-Include the overhead of detecting, negotiating and implementing organizational
-changes as well as any avoided duplication or coordination delays.
-Include failed attempts, routine tasks where no collaboration should be needed,
-and distinct problems that were not used to tune the approach. An observation
-that collaboration adds no value is a useful result.
-
-Add infrastructure, specialist roles and reusable procedures when observed
-work justifies them. AAC's scope is adaptive collaboration around authorized
-work. It does not aim to replace project governance, enforce controls the
-client does not expose, or prescribe a permanent multi-agent team.
-
-The vision is a research and design direction. The current reference skill
-and teaching experiment are early steps. Comparative benefits and client
-behavior remain to be established.
+defines how a project governs delivery, acceptance, and verification. AAC
+focuses on how agents share reasoning and execution inside an authorized task.
+AASE can adopt what works from AAC without depending on it, and AAC can also be
+used outside software engineering for investigation, analysis, and planning.

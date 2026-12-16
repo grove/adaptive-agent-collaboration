@@ -1,58 +1,75 @@
-# Pilot — missing feed entries
+# Pilot: missing feed entries (manual runner)
 
-This exercise checks whether workers can produce a correct patch and whether
-collaboration changes the result. The starter implementation deliberately
-contains a defect. Keep it unchanged in this repository.
+This small exercise lets you compare collaboration strategies on a cursor
+pagination bug, even if your coding client doesn't support native sub-agents.
+A small Python runner (`run.py`) tells you what to paste into each worker
+session and in what order.
 
-## Run one trial
+## What's in this folder
 
-1. Choose a strategy and a time and usage budget covering all participants,
-   including the owner. Reserve time for evaluation. Record the starting
-   revision, client, model settings and budget in your usual work record.
-2. Give each participant a fresh isolated workspace with only [feed.py](feed.py)
-   and [TASK.md](TASK.md). Keep this guide, tests, checker and other sessions
-   out of view. Use separate copies so workers cannot see each other's edits.
-3. Run `python3 -B run.py challenge` from the repository root, substituting
-   any strategy from the [overview](../../README.md). Relay each assignment
-   to the named session. Reuse that session for subsequent messages to the
-   same worker. Paste multiline replies and enter `END` alone on a new line.
-   Keep reports locally if you need them. The runner holds them in memory.
-4. For adaptive trials, the owner replies `STOP <reason>` or
-   `ESCALATE <question>`. B first sees only the original task. Both workers
-   then see the question and the other's initial report. The owner decides
-   which patch to submit. If the budget expires, stop manually and record
-   incomplete work. Invalid routing replies end the run.
-5. Apply the selected diff to a clean copy. Review it before executing it in
-   an isolated environment. The checker imports candidate Python code and
-   provides no sandbox. From the repository root run
-   `python3 -B experiments/pagination/check.py /path/to/candidate/feed.py`.
-   Record the result against that exact candidate. Do not feed failures back
-   into the same trial.
+- [TASK.md](TASK.md): the bug report given to workers
+- [feed.py](feed.py): the buggy starter code (leave unchanged in this repo)
+- [check.py](check.py): automated checker that tests 160 combinations of
+  datasets and page sizes (32 subsets × 5 page sizes)
 
-The checker compares pages with slices of a known ordered collection across
-32 subsets and five page sizes. It checks returned cursors and follows them
-through the feed. A correct candidate passes 160 combinations. The starter
-should fail. This bounded check covers static inputs and reachable cursors.
-It cannot establish correctness for arbitrary data, performance or live writes.
-Review the proposed reproduction and scope separately.
+## How to run a trial
 
-## Compare strategies fairly
+1. **Pick a strategy and budget.** Choose one of `solo`, `independent`,
+   `challenge`, or `adaptive` (see the [strategy table](../../README.md#2-manual-pilot-missing-feed-entries)).
+   Set a combined time/usage budget across all participants, including the
+   owner, and note your commit, client, and model settings.
+2. **Give each worker a clean workspace.** Create separate directories
+   containing **only** [feed.py](feed.py) and [TASK.md](TASK.md). Keep this
+   guide, `check.py`, tests, and other workers' sessions out of view so
+   participants can't peek at each other's edits.
+3. **Start the runner** from the repository root (Python 3.11+):
 
-Start with independent versus challenge to isolate the extra critique round.
-Keep the combined resource ceiling, tools, starting files and evaluator equal.
-Alternate the order across repetitions and use fresh participants or contexts.
-Where possible, have the evaluator inspect anonymized patches. Comparing solo
-with adaptive tests the whole policy, including the owner's extra judgment.
+   ```sh
+   python3 -B run.py challenge
+   ```
 
-Before running, decide what improvement would justify the added work. For
-example, prefer fewer failed patches at the same budget. If all patches pass,
-compare effort and report the limited difficulty of the task. Retain every
-attempt, including timeouts. A single success shows feasibility only.
+   *(Replace `challenge` with `solo`, `independent`, or `adaptive`.)*
 
-| Trial | Strategy and route | Checker and review | Elapsed time | Human minutes | Total model usage | Rework or gaps |
+   Paste each prompt into the named session, reusing that session if the runner
+   addresses the same worker again. Paste replies back into the terminal and
+   finish each reply with `END` on its own line. Save reports locally if you
+   want a log, since `run.py` only holds them in memory.
+4. **How `adaptive` routing works:** After reading Worker A's report, the owner
+   replies either `STOP <reason>` or `ESCALATE <question>`. Any other format
+   ends the run. On `ESCALATE`, Worker B first sees only `TASK.md` (no
+   spoilers), then both A and B see the question and each other's initial
+   reports before the owner picks the final patch. If your budget runs out,
+   stop manually and record the run as incomplete.
+5. **Check the winning patch.** Review the diff before running it: `check.py`
+   imports and executes candidate Python code without a sandbox. Apply the
+   selected diff to a clean copy of `feed.py` and run:
+
+   ```sh
+   python3 -B experiments/pagination/check.py /path/to/candidate/feed.py
+   ```
+
+   Record the result as-is without feeding checker output back into the trial.
+   A working fix passes all 160 combinations (the starter code fails). Because
+   `check.py` only exercises static inputs and reachable cursors, review the
+   explanation, reproduction, and diff scope separately.
+
+## Making comparisons fair
+
+- **Start with `independent` vs. `challenge`** to isolate whether a critique
+  round actually catches bugs. Compare `solo` vs. `adaptive` to test the full
+  decision policy, including the owner's judgment.
+- **Keep conditions equal:** same total budget, tools, starter files, and
+  checker. Alternate strategy order across runs, use fresh sessions, and blind
+  the reviewer when you can.
+- **Decide what counts as a win up front** (e.g., fewer failing patches at the
+  same budget). If every strategy passes easily, compare total effort and note
+  that the task may be too easy to separate them. Keep timeouts and failed runs
+  in your results.
+
+| Trial | Strategy & route | Checker & review | Elapsed time | Human mins | Total usage | Rework / gaps |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
-Count all worker and owner calls. Keep unknown costs marked unknown. Record
-whether a concrete observation changed the final patch. Repeat on a distinct
-unseen problem before drawing conclusions about broader engineering work.
+Count every worker and owner call, mark unknown costs as unknown, and note
+whether a concrete test or observation changed the final patch. Repeat on a
+different, unseen bug before generalizing.
